@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { TodayEvent } from "@/lib/data/dashboard";
 import { typeLabel, typeColor } from "@/components/agenda/eventMeta";
+import { SectionLabel } from "@/components/ui/Typography";
 
 function formatTime(iso: string): string {
   return new Date(iso).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
@@ -46,9 +47,7 @@ export default function TodayAgendaWidget({ events }: { events: TodayEvent[] }) 
   return (
     <div className="rounded-xl border border-orion-navy-100 bg-white p-4 shadow-sm sm:p-5">
       <div className="mb-2 flex items-center justify-between">
-        <p className="text-xs font-semibold uppercase tracking-wide text-orion-navy-500">
-          Agenda de hoy
-        </p>
+        <SectionLabel>Agenda de hoy</SectionLabel>
         <Link
           href="/mi-agenda"
           className="rounded text-xs font-medium text-orion-navy-500 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orion-navy-400"

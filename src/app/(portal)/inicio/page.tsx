@@ -5,6 +5,7 @@ import { getTodayEvents } from "@/lib/data/dashboard";
 import RoleBadge from "@/components/ui/RoleBadge";
 import TodayAgendaWidget from "@/components/dashboard/TodayAgendaWidget";
 import AccessGrid from "@/components/dashboard/AccessGrid";
+import { PageTitle } from "@/components/ui/Typography";
 
 export default async function InicioPage() {
   const user = await getCurrentUser();
@@ -35,13 +36,16 @@ export default async function InicioPage() {
           )}
         </div>
         <div>
-          {/* h1 (unico titulo de pagina real de Inicio: el saludo
-              personalizado hace ese papel) - hereda font-grotesk via la
-              regla global de @layer base en globals.css, igual que el
-              resto de titulos h1/h2/h3 del Portal. */}
-          <h1 className="text-2xl font-bold text-orion-navy-900 sm:text-3xl">
-            ¡Hola, {firstName}!
-          </h1>
+          {/* PageTitle (identidad visual 2.0, Fase 2): unico titulo de
+              pagina real de Inicio (el saludo personalizado hace ese
+              papel) - se registra automaticamente para que SectionTitle
+              (Header) pase a H2, sin ninguna lista de rutas.
+              size="responsive-sm" conserva el tamaño movil reducido que
+              ya tenia este saludo antes de adoptar PageTitle
+              (text-2xl/sm:text-3xl) - variante explicita de
+              Typography.tsx, nunca el comportamiento por defecto del
+              componente (que es 30px fijo). */}
+          <PageTitle size="responsive-sm">¡Hola, {firstName}!</PageTitle>
           <div className="mt-1.5 flex flex-wrap gap-2">
             {(user?.roles ?? []).map((r) => (
               <RoleBadge key={r} role={r} />

@@ -20,14 +20,38 @@ import { usePageTitleRegistration } from "@/components/layout/SectionTitle";
  */
 
 /**
+ * Tamaño SIEMPRE excluyente (nunca se concatenan las dos variantes en
+ * el mismo className) - evita cualquier conflicto de utilidades de
+ * Tailwind compitiendo en el mismo breakpoint, sin depender de ninguna
+ * libreria de merge de clases. "default" es la escala oficial fija
+ * (30px en todos los anchos); "responsive-sm" es la excepcion
+ * explicita para casos que ya tenian un tamaño reducido en movil antes
+ * de adoptar PageTitle (ver el saludo de Inicio) - nunca el
+ * comportamiento por defecto.
+ */
+const PAGE_TITLE_SIZES = {
+  default: "text-3xl",
+  "responsive-sm": "text-2xl sm:text-3xl",
+} as const;
+
+/**
  * El UNICO <h1> real de una pagina - nunca acepta otra etiqueta
  * (a diferencia de DetailTitle/SectionLabel). Al montarse, se
  * registra en PageTitleProvider para que SectionTitle (en el Header)
  * pase a H2 automaticamente - sin ninguna lista de rutas.
  */
-export function PageTitle({ className = "", ...props }: ComponentPropsWithoutRef<"h1">) {
+export function PageTitle({
+  size = "default",
+  className = "",
+  ...props
+}: ComponentPropsWithoutRef<"h1"> & { size?: keyof typeof PAGE_TITLE_SIZES }) {
   usePageTitleRegistration();
-  return <h1 className={`text-3xl font-bold text-orion-navy-900 ${className}`} {...props} />;
+  return (
+    <h1
+      className={`${PAGE_TITLE_SIZES[size]} font-bold text-orion-navy-900 ${className}`}
+      {...props}
+    />
+  );
 }
 
 /**

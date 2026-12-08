@@ -1,5 +1,6 @@
 import Link from "next/link";
 import NavIcon from "@/components/layout/NavIcon";
+import { SectionLabel } from "@/components/ui/Typography";
 
 function AccessCard({
   href,
@@ -96,9 +97,9 @@ function WideAccessButton({
 export default function AccessGrid({ hasUnreadChats }: { hasUnreadChats: boolean }) {
   return (
     <section>
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-orion-navy-500">
+      <SectionLabel as="h2" className="mb-2">
         Accesos principales
-      </h2>
+      </SectionLabel>
 
       <div className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-3">
         <div className="flex flex-col gap-3 md:col-span-2 md:grid md:grid-cols-2 md:items-stretch">
