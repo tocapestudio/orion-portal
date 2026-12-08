@@ -32,7 +32,7 @@ export default async function Header() {
 
         <Link
           href="/configuracion"
-          className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-gray-500 hover:bg-gray-100"
+          className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-orion-navy-500 hover:bg-orion-navy-100"
           aria-label="Configuración"
         >
           <NavIcon href="/configuracion" className="h-5 w-5 shrink-0" />

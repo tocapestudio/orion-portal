@@ -28,7 +28,7 @@ function LinkIcon() {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
+      strokeWidth={1.8}
       strokeLinecap="round"
       strokeLinejoin="round"
       className="h-3.5 w-3.5 shrink-0"

@@ -73,7 +73,7 @@ export default function Sidebar() {
             item.href === "/chat"
               ? "text-emerald-300"
               : item.href === "/configuracion"
-                ? "text-gray-400"
+                ? "text-orion-navy-300"
                 : "text-orion-navy-200";
 
           return (
