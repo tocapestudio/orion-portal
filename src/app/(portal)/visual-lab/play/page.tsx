@@ -62,18 +62,18 @@ export default function PlayCatalogPage() {
               <div
                 className={`flex h-full flex-col rounded-xl border bg-white p-6 shadow-sm transition ${
                   exercise.available
-                    ? "border-orion-navy-100 hover:border-orion-accent hover:shadow-md"
+                    ? "border-orion-navy-100 hover:border-orion-pistachio-600 hover:shadow-md"
                     : "border-orion-navy-100 opacity-60"
                 }`}
               >
                 <div className="mb-4 flex items-start">
                   <div
                     className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg ${
-                      exercise.available ? "bg-orion-accent/15" : "bg-orion-navy-100"
+                      exercise.available ? "bg-orion-pistachio-200" : "bg-orion-navy-100"
                     }`}
                   >
                     <exercise.Icon
-                      className={`h-6 w-6 ${exercise.available ? "text-orion-accent" : "text-orion-navy-400"}`}
+                      className={`h-6 w-6 ${exercise.available ? "text-orion-navy-700" : "text-orion-navy-400"}`}
                     />
                   </div>
                   <div className="ml-4 flex-1">
@@ -87,7 +87,7 @@ export default function PlayCatalogPage() {
                 </div>
                 <p className="mb-4 text-sm leading-relaxed text-gray-600">{exercise.description}</p>
                 {exercise.available && (
-                  <div className="text-sm font-medium text-orion-accent">Iniciar ejercicio →</div>
+                  <div className="text-sm font-medium text-orion-pistachio-700">Iniciar ejercicio →</div>
                 )}
               </div>
             );

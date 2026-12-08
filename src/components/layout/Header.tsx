@@ -20,11 +20,11 @@ export default async function Header() {
       <div className="flex items-center gap-1">
         <Link
           href="/chat"
-          className="relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-emerald-600 hover:bg-emerald-50"
+          className="relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-orion-pistachio-700 hover:bg-orion-pistachio-100"
           aria-label="Chats"
         >
           <NavIcon href="/chat" className="h-5 w-5 shrink-0" />
-          <span className="hidden sm:inline">CHAT</span>
+          <span className="hidden text-orion-navy-700 sm:inline">CHAT</span>
           {unread > 0 && (
             <span className="absolute right-1 top-1 block h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-white" />
           )}

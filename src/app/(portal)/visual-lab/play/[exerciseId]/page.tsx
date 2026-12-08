@@ -38,8 +38,8 @@ export default async function PlayExercisePickAthletePage({
     <SecondaryScreenShell backHref="/visual-lab/play">
       <div className="mx-auto max-w-3xl">
         <div className="mb-6 flex items-start gap-3">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-orion-accent/15">
-            <exercise.Icon className="h-6 w-6 text-orion-accent" />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-orion-pistachio-200">
+            <exercise.Icon className="h-6 w-6 text-orion-navy-700" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-orion-navy-900">{exercise.name}</h1>

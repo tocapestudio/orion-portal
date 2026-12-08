@@ -72,7 +72,7 @@ export default function InvitationClaimForm({ code }: { code: string }) {
 
   if (checkEmail) {
     return (
-      <div className="rounded-md bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+      <div className="rounded-md bg-orion-pistachio-100 px-4 py-3 text-sm text-orion-navy-800">
         <p className="font-semibold">Revisa tu correo</p>
         <p className="mt-1">
           Te hemos enviado un enlace de confirmación a <strong>{email}</strong>. Al confirmarlo,

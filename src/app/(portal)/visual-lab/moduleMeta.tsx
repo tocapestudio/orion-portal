@@ -35,25 +35,25 @@ export const MODULE_LABELS: Record<string, string> = {
 
 /**
  * 6a pasada (fuente real del logotipo "ORION x REACT"): "ORION" conserva
- * la tipografia Y el color que ya tenga el elemento padre (Geist Sans,
- * la del Portal - no se toca su identidad); la segunda palabra
- * (Play/React/Frame/Tools) se renderiza en mayusculas con `font-rajdhani`
- * MAS su propio color de MODULE_NAME_ACCENT - mismo tamaño de fuente que
- * "ORION" en los dos casos (ningun `text-*` propio aqui, solo hereda del
- * padre), nunca un subtitulo.
+ * la tipografia Y el color que ya tenga el elemento padre; la segunda
+ * palabra (Play/React/Frame/Tools) se renderiza en mayusculas con su
+ * propia fuente de acento MAS su propio color de MODULE_NAME_ACCENT -
+ * mismo tamaño de fuente que "ORION" en los dos casos (ningun `text-*`
+ * propio aqui, solo hereda del padre), nunca un subtitulo.
  *
- * `font-rajdhani` (pesos 600/700) es la fuente REAL del logotipo "ORION x
- * REACT" de la app ORION React, confirmado leyendo su index.html (.logo
- * span, y la composicion de la pantalla de inicio) - antes (4a/5a pasada)
- * se usaba Geist Mono como alternativa porque no se habia comprobado
- * descargar una copia local; en esta pasada se verifico su licencia (SIL
- * Open Font License 1.1, Indian Type Foundry 2014 - permite explicitamente
- * empaquetar una copia local) y se descargo una unica vez desde Google
- * Fonts (fonts.gstatic.com, subconjunto latin, pesos 600/700 - los mismos
- * que usa ORION React) a public/fonts/rajdhani-{600,700}.woff2 + su
- * OFL.txt, autohospedada via @font-face en globals.css - SIN ninguna
- * peticion externa en tiempo de ejecucion. Ver globals.css para el
- * detalle completo (@font-face, --font-rajdhani).
+ * Identidad visual 2.0 (Fase 1, autorizada explicitamente): la segunda
+ * palabra usa ahora `font-grotesk` (Space Grotesk) en vez de Rajdhani.
+ * Rajdhani se eligio originalmente (6a pasada, nota anterior) porque es
+ * la fuente REAL del logotipo "ORION x REACT" de la app ORION React -
+ * ese motivo sigue siendo cierto, pero la renovacion de identidad
+ * prioriza una voz tipografica unica y coherente en todo el Portal
+ * (IBM Plex Sans + Space Grotesk, aprobado explicitamente por el
+ * usuario) sobre mantener una tercera familia reservada solo para esta
+ * palabra - decision tomada tras analizar explicitamente si habia un
+ * motivo funcional/visual para conservar Rajdhani y concluir que no.
+ * Los ficheros public/fonts/rajdhani-{600,700}.woff2 + OFL.txt quedan
+ * huerfanos tras este cambio. Ver globals.css para el detalle completo
+ * (`--font-grotesk`, @theme inline).
  */
 export const MODULE_NAME_ACCENT: Record<string, string> = {
   // Blanco (ORION) + azul mas apagado que el blanco, legible sobre el
@@ -80,34 +80,29 @@ export const MODULE_NAME_ACCENT: Record<string, string> = {
  * Sin elemento propio (Fragment): el padre (el <p>/<span> que ya existe
  * en cada pantalla) sigue controlando tamaño/color/peso base de "ORION"
  * - esta funcion solo decide que trozo de texto usa
- * `font-rajdhani uppercase` + su color de acento propio.
+ * `font-grotesk uppercase` + su color de acento propio.
  *
- * 7a pasada (equivalencia optica con "ORION"): a igual font-size en px,
- * Rajdhani se percibe mas pequeña que Geist Sans porque su cap-height
- * (altura real de las mayusculas, lo unico que importa aqui porque esta
- * palabra siempre se ve en mayusculas via `uppercase`) es menor en
- * proporcion a su propio tamaño de fuente. Medido directamente en los
- * binarios reales de ambas fuentes (fontTools, tabla OS/2 sCapHeight,
- * unitsPerEm=1000 en las dos):
- *   - Geist (node_modules/next/.../geist-latin.woff2): sCapHeight 710
- *   - Rajdhani (public/fonts/rajdhani-700.woff2):      sCapHeight 643
- * Ratio 710/643 = 1.1042 - ese valor (1.104em) fue el primer ajuste,
- * pensado para igualar la altura MEDIBLE de las mayusculas. El usuario
- * comprobo el resultado visualmente y pidio un 10-15% adicional sobre
- * ESE tamaño (ya no es equivalencia metrica pura, sino percepcion
- * optica subjetiva: a igual cap-height matematico, Rajdhani sigue
- * leyendose algo mas pequeña por su trazo/proporciones generales) -
- * 1.104 * 1.13 = 1.248, redondeado a `text-[1.25em]` (+13.2% sobre el
- * 1.104 anterior, dentro del rango pedido). "ORION" no cambia de
- * tamaño en ningun momento. El `em` es relativo al font-size HEREDADO
- * del <p> padre (el span no fija uno propio), asi que escala igual en
- * el hero de Play (text-3xl) y en las 3 tarjetas inferiores (text-lg).
- * `tracking-wide` vive en el <p> padre, no en este span: su
- * letter-spacing ya es un valor absoluto heredado (no se recalcula en
- * em sobre el tamaño mayor del span), por lo que el espaciado entre
- * ambas palabras no cambia. El peso (700) ya coincidia con el real de
- * Rajdhani-700 antes de este ajuste - sin cambios de color ni de
- * layout.
+ * 7a pasada (equivalencia optica con "ORION", HISTORICO): a igual
+ * font-size en px, Rajdhani se percibia mas pequeña que Geist Sans
+ * porque su cap-height era menor en proporcion a su propio tamaño de
+ * fuente, lo que exigio un multiplicador `text-[1.25em]` sobre la
+ * segunda palabra (medido via fontTools/sCapHeight en los binarios
+ * reales: Geist 710 vs Rajdhani 643).
+ *
+ * Identidad visual 2.0 (Fase 1): "ORION" ahora hereda IBM Plex Sans
+ * (tipografia general del Portal, ver `--font-sans` en globals.css) en
+ * vez de Geist Sans, y la segunda palabra usa Space Grotesk
+ * (`font-grotesk`) en vez de Rajdhani. Se repitio la misma medicion
+ * empirica que en la 7a pasada (Canvas `measureText` sobre
+ * `actualBoundingBoxAscent`/`Descent` de una mayuscula renderizada, no
+ * solo la metrica de diseño OS/2) para comprobar si hacia falta un
+ * nuevo multiplicador: el ratio cap-height/font-size de IBM Plex Sans
+ * (0.703125) coincide EXACTAMENTE con el de Space Grotesk (0.703125) -
+ * a igual tamaño de fuente ya se perciben con la misma altura de
+ * mayuscula, sin necesidad de ningun `text-[...em]` de compensacion.
+ * "ORION" sigue sin cambiar de tamaño en ningun momento. `tracking-wide`
+ * vive en el <p> padre, sin cambios. El peso (700, heredado via
+ * `MODULE_NAME_ACCENT`/clases existentes) tampoco cambia.
  */
 export function ModuleTitle({ moduleId }: { moduleId: string }) {
   const label = MODULE_LABELS[moduleId];
@@ -119,7 +114,7 @@ export function ModuleTitle({ moduleId }: { moduleId: string }) {
   return (
     <>
       {first}{" "}
-      <span className={`font-rajdhani text-[1.25em] uppercase ${MODULE_NAME_ACCENT[moduleId] ?? ""}`}>{rest}</span>
+      <span className={`font-grotesk uppercase ${MODULE_NAME_ACCENT[moduleId] ?? ""}`}>{rest}</span>
     </>
   );
 }
@@ -146,8 +141,12 @@ export const MODULE_STATUS: Record<string, { label: string; tone: ModuleTone }> 
   manual: { label: "Disponible", tone: "neutral" },
 };
 
+/** Identidad visual 2.0: el tono "accent" (usado por el estado de Play,
+ * NO por "tools" - ver MODULE_CARD_THEME/MODULE_NAME_ACCENT.tools, que
+ * conservan su verde propio sin cambios) pasa de orion-accent a la
+ * escala pistacho. */
 const STATUS_PILL_CLASSES: Record<ModuleTone, string> = {
-  accent: "bg-orion-accent/15 text-orion-accent",
+  accent: "bg-orion-pistachio-200 text-orion-navy-700",
   neutral: "bg-orion-navy-100 text-orion-navy-600",
   muted: "bg-orion-navy-50 text-orion-navy-300",
 };

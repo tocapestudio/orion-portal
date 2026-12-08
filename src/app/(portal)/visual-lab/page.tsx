@@ -88,12 +88,14 @@ export default async function VisualLabPage() {
           //
           // 9a pasada, parte 1 (tamaño del titulo): text-lg (18px) ->
           // text-[21px] (+16.7%, dentro del rango 15-20% pedido) - crece
-          // la palabra completa ("ORION" en Geist + la segunda palabra en
-          // Rajdhani), nunca el titulo de Play (su <p> es un elemento
+          // la palabra completa ("ORION" + la segunda palabra, ver
+          // ModuleTitle), nunca el titulo de Play (su <p> es un elemento
           // totalmente distinto, mas arriba en este archivo, sin tocar).
-          // El `text-[1.25em]` de Rajdhani (ver ModuleTitle) es relativo a
-          // este tamaño, asi que escala junto con el resto del titulo sin
-          // tocar ese valor.
+          // Identidad visual 2.0: "ORION" ahora en IBM Plex Sans y la
+          // segunda palabra en Space Grotesk (`font-grotesk`), sin ningun
+          // multiplicador `em` de compensacion (cap-height equivalente
+          // entre ambas, ver comentario en ModuleTitle) - este tamaño
+          // sigue aplicandose igual a las dos palabras.
           //
           // 9a pasada, parte 2 (alineacion con "Proximamente"): antes,
           // title/icono/descripcion/StatusPill eran UN solo bloque con
