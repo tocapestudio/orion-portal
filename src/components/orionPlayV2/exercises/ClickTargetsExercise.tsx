@@ -85,6 +85,7 @@ import type { ClickTargetMetrics } from '../lib/types'
 import Card from '../ui/Card'
 import Button from '../ui/Button'
 import ExerciseStopButton from '../ui/ExerciseStopButton'
+import CorrectCheckBadge from '../ui/CorrectCheckBadge'
 import ExerciseResultsCard from '../ui/ExerciseResultsCard'
 import type { ExerciseSaveState } from '../ui/ExerciseSaveButton'
 import SpacebarHint from '../ui/SpacebarHint'
@@ -1307,9 +1308,11 @@ function RunningScreen({ containerRef, config, displayColor, targetSize, trialsC
           siguiente target - ver handleContainerClick. */}
       {config.showFeedback && lastOutcome !== null && lastTime !== null && (
         <div className="absolute top-16 left-1/2 flex items-center gap-2 -translate-x-1/2">
-          <span className={`text-2xl font-bold ${lastOutcome === 'hit' ? 'text-green-400' : 'text-red-400'}`}>
-            {lastOutcome === 'hit' ? '✓' : '✕'}
-          </span>
+          {lastOutcome === 'hit' ? (
+            <CorrectCheckBadge />
+          ) : (
+            <span className="text-2xl font-bold text-red-400">✕</span>
+          )}
           <span className="text-2xl font-bold text-gray-300">{lastTime} ms</span>
         </div>
       )}

@@ -56,6 +56,7 @@ import type { SimpleReactionMetrics } from '../lib/types'
 import Card from '../ui/Card'
 import Button from '../ui/Button'
 import ExerciseStopButton from '../ui/ExerciseStopButton'
+import CorrectCheckBadge from '../ui/CorrectCheckBadge'
 import ExerciseResultsCard from '../ui/ExerciseResultsCard'
 import type { ExerciseSaveState } from '../ui/ExerciseSaveButton'
 import SpacebarHint from '../ui/SpacebarHint'
@@ -974,7 +975,7 @@ function RunningScreen({ config, displayColor, currentTrial, trialState, lastRea
             config.showFeedback ? (
               <div className="text-center">
                 {lastTrialResult === 'valid' && lastReactionTime !== null && (
-                  <><p className="text-green-400 text-4xl font-bold mb-2">{lastReactionTime} ms</p><p className="text-green-400 text-xl">✓</p></>
+                  <><p className="text-green-400 text-4xl font-bold mb-2">{lastReactionTime} ms</p><CorrectCheckBadge /></>
                 )}
                 {lastTrialResult === 'omission' && <p className="text-amber-400 text-2xl font-bold">¡Muy lento!</p>}
               </div>
