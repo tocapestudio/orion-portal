@@ -747,20 +747,33 @@ export type Database = {
         Row: {
           athlete_id: string
           created_at: string
+          end_reason: string | null
+          ended_at: string | null
           id: string
           program_id: string
+          started_at: string | null
+          status: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           created_at?: string
+          end_reason?: string | null
+          ended_at?: string | null
           id?: string
           program_id: string
+          started_at?: string | null
+          status?: string
         }
         Update: {
           athlete_id?: string
           created_at?: string
+          end_reason?: string | null
+          ended_at?: string | null
           id?: string
           program_id?: string
+          started_at?: string | null
+          status?: string
         }
         Relationships: [
           {
