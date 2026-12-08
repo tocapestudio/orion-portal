@@ -1,16 +1,29 @@
 import { getEvaluationTemplates } from "@/lib/data/library";
 import SecondaryScreenShell from "@/components/layout/SecondaryScreenShell";
+import { ClipboardCheckIcon } from "../BibliotecaIcons";
 import EvaluationsClient from "./EvaluationsClient";
 
 export default async function MisEvaluacionesPage() {
   const { own, defaults } = await getEvaluationTemplates();
 
   return (
-    <SecondaryScreenShell fallbackHref="/biblioteca">
+    <SecondaryScreenShell
+      fallbackHref="/biblioteca"
+      backSlot={
+        <div className="flex items-center gap-3">
+          <ClipboardCheckIcon className="h-7 w-7 text-orion-navy-700" />
+          <div>
+            <h1 className="text-3xl font-bold text-orion-navy-900">Mis evaluaciones</h1>
+            <p className="text-sm text-orion-navy-500">Protocolos y evaluaciones</p>
+          </div>
+        </div>
+      }
+    >
       <div className="mx-auto max-w-3xl space-y-4">
         <p className="text-sm text-orion-navy-500">
-          Plantillas reutilizables de evaluación (core.evaluation_templates), separadas de las
-          evaluaciones clínicas privadas del perfil y de las actividades ejecutables en sesión.
+          Plantillas reutilizables que puedes aplicar en las evaluaciones clínicas de tus
+          deportistas — no son las evaluaciones ya registradas en cada perfil, ni las actividades
+          de una sesión.
         </p>
         <EvaluationsClient own={own} defaults={defaults} />
       </div>

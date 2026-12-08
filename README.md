@@ -82,12 +82,11 @@ supabase gen types typescript --linked --schema core > src/types/database.types.
 
 ## Despliegue (Vercel)
 
-No desplegado todavía. Cuando se autorice:
+Desplegado: el repositorio de GitHub está conectado a un proyecto de Vercel,
+que despliega automáticamente en cada push a `master`.
 
-1. Conectar el repositorio de GitHub a un proyecto de Vercel.
-2. Configurar `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` como
-   variables de entorno del proyecto en Vercel (nunca en el repositorio).
-3. Deploy.
+- `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` se configuran
+  como variables de entorno del proyecto en Vercel (nunca en el repositorio).
 
 ## Seguridad
 
