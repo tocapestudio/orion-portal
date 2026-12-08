@@ -11,7 +11,15 @@
    y la composicion de la pantalla de inicio) para la palabra "REACT".
    Uso EXCLUSIVO aqui: la segunda palabra de los titulos de Visual Lab
    (ver moduleMeta.tsx, ModuleTitle) - nunca "ORION", nunca el resto del
-   Portal (que sigue en Geist/Geist Mono, sin cambios). */
+   Portal (que sigue en Geist/Geist Mono, sin cambios).
+
+   MANTENIDO A PROPOSITO durante el bloque "Inicio" de la publicacion
+   progresiva (Fase 4): moduleMeta.tsx (Visual Lab) todavia usa
+   `font-rajdhani` en produccion y no forma parte de este bloque -
+   retirar este @font-face ahora dejaria su titulo sin la tipografia
+   especial hasta que ese otro bloque se publique. Se retira en el
+   bloque que migre moduleMeta.tsx a `font-grotesk` (ver esa variable
+   mas abajo, ya definida y lista para esa migracion futura). */
 @font-face {
   font-family: "Rajdhani";
   font-style: normal;
@@ -28,7 +36,8 @@
 }
 
 :root {
-  --background: #f4f6fb;
+  /* Azul hielo aprobado (identidad visual 2.0) - antes #f4f6fb. */
+  --background: #EAF3F5;
   --foreground: #101828;
 
   /* Paleta ORION — navy/azul, coherente con la identidad visual
@@ -36,7 +45,7 @@
      visual definitivo en esta fase. */
   --orion-navy-950: #050b1a;
   --orion-navy-900: #0a1530;
-  --orion-navy-800: #10203f;
+  --orion-navy-800: #102B49; /* navy aprobado (identidad visual 2.0) - antes #10203f */
   --orion-navy-700: #172b52;
   --orion-navy-600: #1f3a6e;
   --orion-navy-500: #2b4f8f;
@@ -44,7 +53,29 @@
   --orion-navy-300: #7fa0d6;
   --orion-navy-200: #b7c9e8;
   --orion-navy-100: #e3eaf7;
+  /* SIN CAMBIOS en esta fase a propósito, aunque el pistacho de abajo es
+     conceptualmente su sucesor: auditoría previa a tocar este valor
+     encontró que "ORION Tools" (moduleMeta.tsx MODULE_CARD_THEME.tools/
+     MODULE_NAME_ACCENT.tools + visual-lab/tools/page.tsx) tiene 2 hex
+     codificados a mano (#1a8f60, #28b87b) derivados explícitamente como
+     "más profundo que este orion-accent ACTUAL" (mismo tono
+     cian-esmeralda) - retocar aquí el valor sin tocar esos 2 hex a la
+     vez dejaría ese módulo con 2 verdes de familia distinta uno al lado
+     del otro. Esta fase no rediseña tarjetas de Visual Lab - se deja
+     para una fase posterior con alcance explícito sobre esos archivos. */
   --orion-accent: #3ddc97;
+
+  /* Pistacho — nuevo acento de identidad visual 2.0 (botones/acciones
+     destacadas, indicadores de progreso, estados positivos, elementos
+     activos) - escala corta a propósito, nunca debe convertirse en
+     superficie dominante. Tokens NUEVOS, no sustituyen a orion-accent
+     (ver nota arriba) - se aplican solo donde se autorice explícitamente
+     en cada fase, ninguno en esta todavía. */
+  --orion-pistachio-700: #5fae76; /* texto/icono con contraste AA sobre fondo claro */
+  --orion-pistachio-600: #7cc394; /* fondo de botón/acento saturado */
+  --orion-pistachio-400: #A8D9B7; /* pistacho aprobado */
+  --orion-pistachio-200: #C8E6D2; /* verde suave aprobado */
+  --orion-pistachio-100: #e4f2e8; /* fondo muy sutil */
 
   /* Azul/cian claro tomado directamente del swoosh del logo
      (public/brand/icon.png) — no existia ningun token que representara
@@ -72,16 +103,52 @@
      claro se ve lavado, no "mas intenso"). */
   --orion-warm-200: #f3ce93;
   --orion-warm-100: #f8dfb8;
+
+  /* Identidad cromática de programa (PRISMA/AVANZA) — fuente única real
+     en programMeta.ts (PROGRAM_VISUAL), estos tokens solo guardan el
+     VALOR. Keratos no tiene tokens propios aquí: su degradado reutiliza
+     navy-700/navy-900 existentes - no haría falta un tono aparte.
+     Identidades especificas de cada programa - NO forman parte de la
+     paleta general de ORION (pistacho sigue siendo el unico acento
+     general, ver --orion-pistachio-*).
+     Alternativa 2 (aprobada tras comparar 3 intensidades en una demo
+     aislada): degradado claro, con TEXTO NAVY encima (no blanco - a
+     diferencia de Keratos, que sigue en navy oscuro con texto blanco,
+     sin cambios) - el tono base por si solo no alcanza contraste AA con
+     texto blanco (~2:1), pero con navy da ≥9.9:1 en el stop MAS CLARO
+     de cada degradado (el peor caso), verificado via luminancia
+     relativa WCAG. Restaurado a este estado (estado estable previo a la
+     serie posterior de ajustes cromáticos que no dio el resultado
+     esperado - ver git log, sin commits intermedios en ese tramo). */
+  --orion-prisma: #f7c899;
+  --orion-prisma-dark: #e89a54;
+  --orion-avanza: #8ed0bb;
+  --orion-avanza-dark: #3fa287;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  /* Tipografía general del Portal (identidad visual 2.0): IBM Plex Sans.
+     --font-geist-sans SIGUE cargada (ver layout.tsx) y SIN REASIGNAR -
+     4 componentes de estímulos clínicos (Hart/McDonald/Panales/
+     Optotipos) la referencian por su nombre propio, no vía --font-sans;
+     cambiar qué fuente carga esa variable alteraría el estímulo visual
+     real. Son dos variables CSS distintas a propósito. */
+  --font-sans: var(--font-plex-sans);
   --font-mono: var(--font-geist-mono);
+  /* Utilidad `font-grotesk` - nombre DISTINTO a la variable del propio
+     font loader (--font-space-grotesk, fijada en layout.tsx) a
+     propósito, para no autorreferenciarse. Encabezados h1/h2/h3 (ver
+     @layer base más abajo). Sustituirá a `font-rajdhani` en la segunda
+     palabra de los títulos de módulo de Visual Lab (moduleMeta.tsx)
+     cuando ese archivo se publique en un bloque posterior - no todavía. */
+  --font-grotesk: var(--font-space-grotesk);
   /* Utilidad `font-rajdhani` - ver @font-face arriba. Fallback a la
      tipografia normal del Portal si, por lo que fuera, el woff2 local no
-     cargase - nunca a un generico sans-serif del sistema. */
+     cargase - nunca a un generico sans-serif del sistema. MANTENIDA
+     junto a `font-grotesk` mientras moduleMeta.tsx (Visual Lab) no se
+     publique todavia - ver nota del bloque @font-face de arriba. */
   --font-rajdhani: "Rajdhani", var(--font-geist-sans), Arial, Helvetica, sans-serif;
 
   --color-orion-navy-950: var(--orion-navy-950);
@@ -100,15 +167,35 @@
   --color-orion-ocre-500: var(--orion-ocre-500);
   --color-orion-warm-200: var(--orion-warm-200);
   --color-orion-warm-100: var(--orion-warm-100);
+  --color-orion-pistachio-700: var(--orion-pistachio-700);
+  --color-orion-pistachio-600: var(--orion-pistachio-600);
+  --color-orion-pistachio-400: var(--orion-pistachio-400);
+  --color-orion-pistachio-200: var(--orion-pistachio-200);
+  --color-orion-pistachio-100: var(--orion-pistachio-100);
+  --color-orion-prisma: var(--orion-prisma);
+  --color-orion-prisma-dark: var(--orion-prisma-dark);
+  --color-orion-avanza: var(--orion-avanza);
+  --color-orion-avanza-dark: var(--orion-avanza-dark);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
 @layer base {
+  /* Titulares (identidad visual 2.0): Space Grotesk en todos los
+     encabezados h1/h2/h3 a nivel global, vía selector de etiqueta en
+     @layer base para no tocar archivo por archivo. Cualquier clase
+     font-* explícita en un componente sigue ganando por capas de
+     Tailwind, igual que con las reglas de cursor de abajo. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-grotesk);
+  }
+
   /* Cursor coherente en todo el Portal: "pointer" en cualquier control
      nativo realmente interactivo (botones, enlaces con href, selects,
      checkboxes/radios y las <label> que los envuelven, ya que un clic en

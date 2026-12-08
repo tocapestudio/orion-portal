@@ -75,7 +75,11 @@ export async function getTodayEvents(): Promise<TodayEvent[]> {
   if (athleteIds.length > 0) {
     const [{ data: athletes }, { data: athletePrograms }, { data: programDefs }] = await Promise.all([
       supabase.from("athletes").select("id, full_name").in("id", athleteIds),
-      supabase.from("athlete_programs").select("athlete_id, program_id").in("athlete_id", athleteIds),
+      supabase
+        .from("athlete_programs")
+        .select("athlete_id, program_id")
+        .in("athlete_id", athleteIds)
+        .eq("status", "active"),
       supabase.from("programs").select("id, label"),
     ]);
 

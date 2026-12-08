@@ -44,20 +44,25 @@ export default function TodayAgendaWidget({ events }: { events: TodayEvent[] }) 
   const hiddenCount = events.length - visibleEvents.length;
 
   return (
-    <div className="rounded-xl border border-orion-navy-100 bg-white p-4">
+    <div className="rounded-xl border border-orion-navy-100 bg-white p-4 shadow-sm sm:p-5">
       <div className="mb-2 flex items-center justify-between">
         <p className="text-xs font-semibold uppercase tracking-wide text-orion-navy-500">
           Agenda de hoy
         </p>
-        <Link href="/mi-agenda" className="text-xs font-medium text-orion-navy-500 hover:underline">
+        <Link
+          href="/mi-agenda"
+          className="rounded text-xs font-medium text-orion-navy-500 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orion-navy-400"
+        >
           Ver Mi Agenda completa →
         </Link>
       </div>
 
       {events.length === 0 && (
-        <p className="py-6 text-center text-sm text-orion-navy-400">
-          No tienes eventos programados para hoy.
-        </p>
+        <div className="flex min-h-[96px] items-center justify-center">
+          <p className="text-center text-sm text-orion-navy-400">
+            No tienes eventos programados para hoy.
+          </p>
+        </div>
       )}
 
       <div className="relative space-y-1.5">
@@ -70,10 +75,10 @@ export default function TodayAgendaWidget({ events }: { events: TodayEvent[] }) 
 
           const nowLine = now && (
             <div key="now-line" className="flex items-center gap-2 py-0.5">
-              <span className="text-[11px] font-semibold text-orion-accent">
+              <span className="text-[11px] font-semibold text-orion-pistachio-700">
                 {formatTime(now.toISOString())}
               </span>
-              <span className="h-0.5 flex-1 rounded-full bg-orion-accent" />
+              <span className="h-0.5 flex-1 rounded-full bg-orion-pistachio-600" />
             </div>
           );
 
@@ -107,7 +112,10 @@ export default function TodayAgendaWidget({ events }: { events: TodayEvent[] }) 
             nodes.push(
               <div key={e.id} className={isPast ? "opacity-50" : ""}>
                 {e.athleteId ? (
-                  <Link href={`/perfiles/atleta/${e.athleteId}`} className="block">
+                  <Link
+                    href={`/perfiles/atleta/${e.athleteId}`}
+                    className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orion-navy-400"
+                  >
                     {content}
                   </Link>
                 ) : (
@@ -125,7 +133,7 @@ export default function TodayAgendaWidget({ events }: { events: TodayEvent[] }) 
       {hiddenCount > 0 && (
         <Link
           href="/mi-agenda"
-          className="mt-2 block text-center text-xs font-medium text-orion-navy-500 hover:underline"
+          className="mt-2 block rounded text-center text-xs font-medium text-orion-navy-500 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orion-navy-400"
         >
           Ver {hiddenCount} evento{hiddenCount === 1 ? "" : "s"} más →
         </Link>

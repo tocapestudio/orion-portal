@@ -17,9 +17,9 @@ export default async function InicioPage() {
   const firstName = user?.fullName?.split(" ")[0] ?? user?.email ?? "";
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5">
-      <section className="flex items-center gap-4">
-        <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-orion-navy-200 text-orion-navy-700">
+    <div className="mx-auto max-w-5xl space-y-6 sm:space-y-8">
+      <section className="flex items-center gap-3 sm:gap-4">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orion-navy-200 text-orion-navy-700 sm:h-16 sm:w-16">
           {user?.avatarUrl ? (
             <Image
               src={user.avatarUrl}
@@ -29,13 +29,19 @@ export default async function InicioPage() {
               className="h-full w-full object-cover"
             />
           ) : (
-            <svg viewBox="0 0 24 24" fill="currentColor" className="h-9 w-9">
+            <svg viewBox="0 0 24 24" fill="currentColor" className="h-8 w-8 sm:h-9 sm:w-9">
               <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.4 0-8 2.24-8 5v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1c0-2.76-3.6-5-8-5Z" />
             </svg>
           )}
         </div>
         <div>
-          <p className="text-xl font-semibold text-orion-navy-900">¡Hola, {firstName}!</p>
+          {/* h1 (unico titulo de pagina real de Inicio: el saludo
+              personalizado hace ese papel) - hereda font-grotesk via la
+              regla global de @layer base en globals.css, igual que el
+              resto de titulos h1/h2/h3 del Portal. */}
+          <h1 className="text-2xl font-bold text-orion-navy-900 sm:text-3xl">
+            ¡Hola, {firstName}!
+          </h1>
           <div className="mt-1.5 flex flex-wrap gap-2">
             {(user?.roles ?? []).map((r) => (
               <RoleBadge key={r} role={r} />

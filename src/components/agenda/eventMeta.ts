@@ -1,6 +1,6 @@
 export const EVENT_TYPES = [
   { value: "appointment", label: "Consulta", color: "bg-orion-navy-500" },
-  { value: "training", label: "Entrenamiento", color: "bg-orion-accent" },
+  { value: "training", label: "Entrenamiento", color: "bg-orion-pistachio-600" },
   { value: "evaluation", label: "Evaluación", color: "bg-amber-500" },
   { value: "session", label: "Sesión", color: "bg-purple-500" },
   { value: "assignment", label: "Tarea asignada", color: "bg-pink-500" },
