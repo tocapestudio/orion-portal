@@ -60,7 +60,8 @@ function toNumberOrNull(v: string | undefined | null): number | null {
 
 /**
  * Guarda las medidas de una realizacion compuesta. Igual que
- * saveTemplateMeasures en Diseñar: nunca hace DELETE, usa upsert por id
+ * saveTemplateMeasures en Biblioteca → Mis evaluaciones: nunca hace
+ * DELETE, usa upsert por id
  * (ids estables generados en el modal, el mismo id de una combinacion
  * medida+condiciones nunca cambia entre creacion y edicion — por eso no
  * puede haber filas duplicadas para la misma combinacion). Valida contra

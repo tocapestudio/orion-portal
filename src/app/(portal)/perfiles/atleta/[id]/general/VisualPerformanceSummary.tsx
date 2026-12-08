@@ -23,23 +23,26 @@ import {
  * (el valor por defecto): nunca recorta etiquetas porque "meet" escala
  * manteniendo SIEMPRE el viewBox completo visible.
  *
- * El contenedor que lo envuelve tiene un alto/ancho fijo (la tarjeta no
- * crece para acomodarlo), rectangular (CHART_WIDTH > CHART_HEIGHT), no
- * cuadrado: esto permite que el poligono (RADIUS) ocupe casi todo el
- * alto disponible sin que las etiquetas de 2 lineas ancladas a los ejes
- * horizontales (p.ej. "Click Targets"/"Go / No Go") se corten - usan el
- * ancho EXTRA del rectangulo, que no afecta en nada a la altura de la
- * tarjeta (la tarjeta tiene de sobra espacio horizontal, es la columna
- * ~40% de la fila superior de General). Las etiquetas verticales
- * (arriba/abajo, centradas en X) solo necesitan margen de ALTO, que es
- * el recurso mas escaso - de ahi que el hueco entre RADIUS y
- * LABEL_RADIUS se mantenga ajustado. 220x310 (y RADIUS/LABEL_RADIUS a
- * juego) son ~15% mas grandes que la version anterior (190x270,
- * RADIUS=72) en cada dimension - el texto de las etiquetas NO escala
- * (sigue en font-size:9 unidades de viewBox, el mismo tamaño de letra
- * real en pantalla que antes), asi que los margenes de ajuste de
- * etiqueta mejoran respecto a la version anterior en vez de empeorar.
- * Se centra con flexbox en el espacio ya reservado (nunca al reves).
+ * El contenedor que lo envuelve ya NO tiene un tamaño fijo en pixeles:
+ * crece con `h-full`/`w-full` hasta el alto que le de la tarjeta (que a
+ * su vez, en General, ocupa toda la altura combinada de Datos
+ * Personales + Contextual + Tablon via row-span), acotado por un
+ * `max-h` de cordura para no volverse descomunal en columnas muy altas.
+ * CHART_WIDTH/CHART_HEIGHT siguen fijando el `viewBox` (proporcion
+ * 310:220, rectangular no cuadrado) - el propio SVG (`preserveAspectRatio
+ * ="xMidYMid meet"`, el valor por defecto) es quien escala ese viewBox
+ * para caber en el contenedor que le toque en cada momento, sea cual sea
+ * su forma real, sin deformar nunca el poligono ni recortar etiquetas:
+ * "meet" siempre muestra el viewBox completo, centrado, tocando el borde
+ * limitante (ancho o alto) segun cual sea mas estrecho. Las etiquetas de
+ * 2 lineas ancladas a los ejes horizontales (p.ej. "Click Targets"/"Go /
+ * No Go") siguen beneficiandose del ancho EXTRA del rectangulo frente a
+ * un viewBox cuadrado. 220x310 (y RADIUS/LABEL_RADIUS a juego) son ~15%
+ * mas grandes que la version anterior (190x270, RADIUS=72) en cada
+ * dimension - el texto de las etiquetas NO escala (sigue en
+ * font-size:9 unidades de viewBox), asi que los margenes de ajuste de
+ * etiqueta siguen siendo correctos independientemente del tamaño final
+ * en pantalla.
  *
  * Gestion de errores: mismo patron que la version anterior - un fallo de
  * la consulta no debe tirar abajo toda la pestaña General (bloque
@@ -134,13 +137,13 @@ function RadarChart({ axes }: { axes: RadarAxis[] }) {
 
       <polygon
         points={dataPolygon}
-        fill="var(--orion-accent)"
+        fill="var(--orion-pistachio-600)"
         fillOpacity={0.25}
-        stroke="var(--orion-accent)"
+        stroke="var(--orion-pistachio-600)"
         strokeWidth={2}
       />
       {dataPoints.map((p, i) => (
-        <circle key={axes[i].key} cx={p.x} cy={p.y} r={2.5} fill="var(--orion-accent)" />
+        <circle key={axes[i].key} cx={p.x} cy={p.y} r={2.5} fill="var(--orion-pistachio-600)" />
       ))}
 
       {labelPoints.map((p, i) => {
@@ -214,14 +217,15 @@ export default async function VisualPerformanceSummary({ athleteId }: { athleteI
   return (
     <div className="flex h-full min-h-0 flex-col">
       {axes.length >= REQUIRED_RADAR_AXES ? (
-        // Tamaño FIJO (no el espacio disponible completo), centrado en
-        // el hueco de la tarjeta - nunca estira la tarjeta verticalmente
-        // ni se recorta si el hueco es mas pequeño (max-h-full/max-w-full
-        // lo limitan sin desbordar). Rectangular (310x220, ~15% mas
-        // grande que la version anterior), no cuadrado - ver comentario
-        // de CHART_WIDTH/CHART_HEIGHT en RadarChart.
+        // Crece con el espacio disponible (h-full/w-full), acotado por
+        // max-h-[560px] para no volverse descomunal en columnas muy
+        // altas (valor inicial, revisable tras validacion visual) - el
+        // propio SVG (viewBox + preserveAspectRatio="meet") es quien
+        // mantiene la proporcion 310:220 dentro de esta caja, sin
+        // deformarse nunca aunque la caja no comparta esa proporcion
+        // exacta (ver comentario de cabecera del archivo).
         <div className="flex min-h-0 flex-1 items-center justify-center">
-          <div className="h-[220px] w-[310px] max-h-full max-w-full">
+          <div className="h-full max-h-[560px] w-full">
             <RadarChart axes={axes} />
           </div>
         </div>

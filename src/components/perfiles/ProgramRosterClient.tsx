@@ -25,6 +25,7 @@ export default function ProgramRosterClient({
   occupationByAthleteId,
   isKeratos,
   isAvanza,
+  programId,
   placeholder,
   toolbarActions,
   showClubesView,
@@ -35,6 +36,10 @@ export default function ProgramRosterClient({
   occupationByAthleteId: Record<string, string>;
   isKeratos: boolean;
   isAvanza: boolean;
+  /** Identidad cromática de programa: todos los atletas de este listado
+   * pertenecen a este programa (pagina /perfiles/[programa]) - se pasa
+   * a AthleteListItem para el punto de color delante de "ORION ID #". */
+  programId: string;
   placeholder: string;
   toolbarActions: ReactNode;
   showClubesView: boolean;
@@ -99,6 +104,7 @@ export default function ProgramRosterClient({
               key={a.id}
               athlete={a}
               status={a.status}
+              programId={programId}
               subtitle={
                 isKeratos
                   ? (clubNameByAthleteId[a.id] ?? null)

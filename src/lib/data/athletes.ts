@@ -158,7 +158,11 @@ export async function getMyAthleteRoster(): Promise<AthleteRosterRow[]> {
         .select("id, full_name, short_id, profile_image")
         .in("id", athleteIds)
         .order("full_name"),
-      supabase.from("athlete_programs").select("athlete_id, program_id").in("athlete_id", athleteIds),
+      supabase
+        .from("athlete_programs")
+        .select("athlete_id, program_id")
+        .in("athlete_id", athleteIds)
+        .eq("status", "active"),
     ]);
   if (athletesError) throw athletesError;
   if (programsError) throw programsError;

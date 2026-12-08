@@ -15,7 +15,7 @@ const STATUS_LABEL: Record<string, string> = {
 
 const STATUS_STYLE: Record<string, string> = {
   pending: "bg-amber-100 text-amber-700",
-  accepted: "bg-emerald-100 text-emerald-700",
+  accepted: "bg-orion-pistachio-200 text-orion-navy-700",
   expired: "bg-orion-navy-100 text-orion-navy-500",
   revoked: "bg-red-100 text-red-700",
 };
@@ -65,14 +65,14 @@ export default function InviteSection({
 
   if (athleteUserId) {
     if (compact) {
-      return <p className="text-xs font-medium text-emerald-700">✓ Cuenta vinculada</p>;
+      return <p className="text-xs font-medium text-orion-pistachio-700">✓ Cuenta vinculada</p>;
     }
     return (
       <div className="rounded-xl border border-orion-navy-100 bg-white p-5">
         <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-orion-navy-500">
           Acceso a ORION
         </p>
-        <p className="text-sm text-emerald-700">✓ Esta persona ya tiene una cuenta vinculada.</p>
+        <p className="text-sm text-orion-pistachio-700">✓ Esta persona ya tiene una cuenta vinculada.</p>
       </div>
     );
   }

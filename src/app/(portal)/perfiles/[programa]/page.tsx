@@ -9,7 +9,7 @@ import ClubCard from "@/components/perfiles/ClubCard";
 import CreateClubForm from "@/components/perfiles/CreateClubForm";
 import SecondaryScreenShell from "@/components/layout/SecondaryScreenShell";
 import { CREATE_ACTION_CLASSES } from "@/lib/ui/buttonStyles";
-import { PROGRAM_COLOR } from "@/lib/programMeta";
+import { PROGRAM_VISUAL, PROGRAM_VISUAL_FALLBACK } from "@/lib/programMeta";
 
 export default async function ProgramaPage({
   params,
@@ -62,7 +62,7 @@ export default async function ProgramaPage({
         <h2 className="flex items-center gap-2 text-xl font-bold text-orion-navy-900">
           <span
             aria-hidden
-            className={`h-4 w-4 shrink-0 rounded-sm ${PROGRAM_COLOR[program.id] ?? "bg-orion-navy-400"}`}
+            className={`h-4 w-4 shrink-0 rounded-sm ${(PROGRAM_VISUAL[program.id] ?? PROGRAM_VISUAL_FALLBACK).dot}`}
           />
           {program.label}
         </h2>
@@ -74,6 +74,7 @@ export default async function ProgramaPage({
         occupationByAthleteId={Object.fromEntries(occupationByAthlete)}
         isKeratos={isKeratos}
         isAvanza={isAvanza}
+        programId={programa}
         placeholder={isKeratos ? "Buscar por nombre o club" : "Buscar por nombre"}
         showClubesView={showClubesView}
         toolbarActions={

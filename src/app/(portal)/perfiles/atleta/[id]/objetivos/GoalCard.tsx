@@ -15,7 +15,7 @@ const STATUS_LABEL: Record<string, string> = {
 
 const STATUS_STYLE: Record<string, string> = {
   active: "bg-orion-navy-100 text-orion-navy-700",
-  completed: "bg-emerald-100 text-emerald-700",
+  completed: "bg-orion-pistachio-200 text-orion-navy-700",
   abandoned: "bg-red-100 text-red-700",
 };
 
@@ -147,7 +147,7 @@ export default function GoalCard({
               disabled={busy}
               title="Marcar como logrado"
               aria-label="Marcar objetivo como logrado"
-              className="rounded p-1 text-orion-navy-400 hover:bg-emerald-50 hover:text-emerald-600 disabled:opacity-60"
+              className="rounded p-1 text-orion-navy-400 hover:bg-orion-pistachio-100 hover:text-orion-navy-700 disabled:opacity-60"
             >
               <CheckCircleIcon />
             </button>
@@ -157,7 +157,7 @@ export default function GoalCard({
               title="Objetivo logrado"
               role="img"
               aria-label="Objetivo logrado"
-              className="rounded p-1 text-emerald-600"
+              className="rounded p-1 text-orion-navy-700"
             >
               <CheckCircleIcon filled />
             </span>
@@ -207,7 +207,7 @@ export default function GoalCard({
                 type="button"
                 onClick={handleComplete}
                 disabled={busy}
-                className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                className="rounded-lg bg-orion-pistachio-600 px-3 py-1.5 text-xs font-semibold text-orion-navy-900 hover:bg-orion-pistachio-700 disabled:opacity-60"
               >
                 Sí, marcar como logrado
               </button>

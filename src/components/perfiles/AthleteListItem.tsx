@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
+import { PROGRAM_VISUAL, PROGRAM_VISUAL_FALLBACK } from "@/lib/programMeta";
 
 const STATUS_STYLE: Record<string, string> = {
-  active: "bg-emerald-100 text-emerald-700",
+  active: "bg-orion-pistachio-200 text-orion-navy-700",
   inactive: "bg-orion-navy-100 text-orion-navy-500",
   ended: "bg-red-100 text-red-700",
 };
@@ -59,6 +60,7 @@ export default function AthleteListItem({
   subtitle,
   subtitleType,
   programLabel,
+  programId,
   status,
 }: {
   athlete: AthleteListItemAthlete;
@@ -67,6 +69,11 @@ export default function AthleteListItem({
   /** Controla el icono que acompana al subtitulo. */
   subtitleType?: "club" | "profession";
   programLabel?: string;
+  /** Identidad cromática de programa: punto de color delante de "ORION
+   * ID #" cuando se conoce el programa de la lista (p.ej. desde
+   * /perfiles/[programa], donde TODOS los atletas listados pertenecen
+   * al mismo programa). */
+  programId?: string;
   status?: string;
 }) {
   const statusKey = status === "inactive" || status === "ended" ? status : "active";
@@ -86,7 +93,15 @@ export default function AthleteListItem({
             <span className="truncate">{subtitle}</span>
           </p>
         )}
-        <p className="truncate text-xs text-orion-navy-400">
+        <p className="flex items-center gap-1 truncate text-xs text-orion-navy-400">
+          {programId && (
+            <span
+              aria-hidden
+              className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                (PROGRAM_VISUAL[programId] ?? PROGRAM_VISUAL_FALLBACK).dot
+              }`}
+            />
+          )}
           {programLabel ? `${programLabel.toUpperCase()} · ` : ""}ORION ID #{athlete.short_id}
         </p>
       </div>

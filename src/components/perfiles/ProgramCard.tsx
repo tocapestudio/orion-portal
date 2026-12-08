@@ -1,11 +1,5 @@
 import Link from "next/link";
-import { PROGRAM_DESCRIPTIONS } from "@/lib/programMeta";
-
-const STYLES: Record<string, string> = {
-  prisma: "from-amber-500 to-amber-700",
-  keratos: "from-orion-navy-700 to-orion-navy-900",
-  avanza: "from-teal-500 to-teal-700",
-};
+import { PROGRAM_DESCRIPTIONS, PROGRAM_VISUAL, PROGRAM_VISUAL_FALLBACK } from "@/lib/programMeta";
 
 export default function ProgramCard({
   id,
@@ -16,15 +10,14 @@ export default function ProgramCard({
   label: string;
   description: string | null;
 }) {
+  const visual = PROGRAM_VISUAL[id] ?? PROGRAM_VISUAL_FALLBACK;
   return (
     <Link
       href={`/perfiles/${id}`}
-      className={`flex h-32 flex-col justify-between rounded-xl bg-gradient-to-br p-4 text-white shadow-sm transition hover:shadow-md ${
-        STYLES[id] ?? "from-orion-navy-600 to-orion-navy-800"
-      }`}
+      className={`flex h-32 flex-col justify-between rounded-xl bg-gradient-to-tl p-4 shadow-sm transition hover:shadow-md ${visual.gradient} ${visual.gradientText}`}
     >
       <span className="text-lg font-bold tracking-wide">{label}</span>
-      <span className="text-xs text-white/80">
+      <span className={`text-xs ${visual.gradientTextMuted}`}>
         {description ?? PROGRAM_DESCRIPTIONS[id] ?? "—"}
       </span>
     </Link>

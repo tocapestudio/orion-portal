@@ -144,7 +144,7 @@ export default function EvaluationHistoryModal({
                         <p className="text-xs font-semibold text-orion-navy-700">
                           {group.measureName}
                           {group.isPrimary && (
-                            <span className="ml-1.5 rounded-full bg-orion-accent/20 px-1.5 py-0.5 text-[10px] font-medium text-orion-navy-700">
+                            <span className="ml-1.5 rounded-full bg-orion-pistachio-200 px-1.5 py-0.5 text-[10px] font-medium text-orion-navy-700">
                               Principal
                             </span>
                           )}

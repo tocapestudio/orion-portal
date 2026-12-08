@@ -139,7 +139,7 @@ export default function EvaluationModal({
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
         <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
           <p className="text-sm text-orion-navy-700">
-            No hay plantillas clínicas disponibles. Créalas en Diseñar → Diseñar Evaluaciones.
+            No hay plantillas clínicas disponibles. Créalas en Biblioteca → Mis evaluaciones.
           </p>
           <div className="mt-4 flex justify-end">
             <button
@@ -271,7 +271,7 @@ export default function EvaluationModal({
                       <p className="text-xs font-semibold text-orion-navy-700">
                         {measure.name}
                         {measure.is_primary && (
-                          <span className="ml-1.5 rounded-full bg-orion-accent/20 px-1.5 py-0.5 text-[10px] font-medium text-orion-navy-700">
+                          <span className="ml-1.5 rounded-full bg-orion-pistachio-200 px-1.5 py-0.5 text-[10px] font-medium text-orion-navy-700">
                             Principal
                           </span>
                         )}

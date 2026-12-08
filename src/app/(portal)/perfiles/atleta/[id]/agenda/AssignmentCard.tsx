@@ -16,7 +16,7 @@ const STATUS_LABEL: Record<string, string> = {
 
 const STATUS_STYLE: Record<string, string> = {
   pending: "bg-orion-navy-100 text-orion-navy-700",
-  completed: "bg-emerald-100 text-emerald-700",
+  completed: "bg-orion-pistachio-200 text-orion-navy-700",
   skipped: "bg-orion-navy-100 text-orion-navy-400",
   overdue: "bg-red-100 text-red-700",
 };
@@ -192,7 +192,7 @@ export default function AssignmentCard({
               disabled={busy}
               title="Marcar como hecho"
               aria-label="Marcar tarea como hecho"
-              className="rounded p-1 text-orion-navy-400 hover:bg-emerald-50 hover:text-emerald-600 disabled:opacity-60"
+              className="rounded p-1 text-orion-navy-400 hover:bg-orion-pistachio-100 hover:text-orion-navy-700 disabled:opacity-60"
             >
               <CheckCircleIcon />
             </button>

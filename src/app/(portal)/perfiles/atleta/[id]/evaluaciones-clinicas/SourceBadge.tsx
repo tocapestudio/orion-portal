@@ -21,7 +21,7 @@ export default function SourceBadge({
     : null;
 
   return (
-    <span className="text-[10px] font-medium text-emerald-600">
+    <span className="text-[10px] font-medium text-orion-pistachio-700">
       Procede de evaluación{formatted ? ` · ${formatted}` : ""}
     </span>
   );

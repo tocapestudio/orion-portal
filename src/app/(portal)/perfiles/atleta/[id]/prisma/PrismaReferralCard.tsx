@@ -2,19 +2,19 @@
 
 import { useActionState, useState } from "react";
 import { useCloseOnSuccess } from "@/lib/useCloseOnSuccess";
-import { savePrismaSchoolInfo, type PrismaFormState } from "./prismaActions";
+import { savePrismaReferralInfo, type PrismaFormState } from "./actions";
 import type { PrismaProfile } from "@/lib/data/prisma";
 
 const initialState: PrismaFormState = { error: null, success: false };
 
-export default function PrismaSchoolCard({
+export default function PrismaReferralCard({
   athleteId,
   profile,
 }: {
   athleteId: string;
   profile: PrismaProfile | null;
 }) {
-  const [state, formAction, pending] = useActionState(savePrismaSchoolInfo, initialState);
+  const [state, formAction, pending] = useActionState(savePrismaReferralInfo, initialState);
   const [editing, setEditing] = useState(false);
 
   useCloseOnSuccess(state, () => setEditing(false));
@@ -22,7 +22,9 @@ export default function PrismaSchoolCard({
   return (
     <div className="rounded-xl border border-orion-navy-100 bg-white p-5">
       <div className="mb-3 flex items-center justify-between">
-        <p className="text-xs font-semibold uppercase tracking-wide text-orion-navy-500">Colegio</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-orion-navy-500">
+          Motivo de consulta
+        </p>
         <button
           type="button"
           onClick={() => setEditing((e) => !e)}
@@ -35,59 +37,61 @@ export default function PrismaSchoolCard({
       {editing ? (
         <form action={formAction} className="space-y-3">
           <input type="hidden" name="athlete_id" value={athleteId} />
+          <div>
+            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-orion-navy-400">
+              Motivo de consulta
+            </label>
+            <textarea
+              name="consultation_reason"
+              defaultValue={profile?.consultation_reason ?? ""}
+              rows={2}
+              className="w-full rounded-lg border border-orion-navy-200 px-3 py-2 text-sm"
+            />
+          </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-orion-navy-400">
-                Colegio
+                Quién deriva
               </label>
               <input
-                name="school_name"
-                defaultValue={profile?.school_name ?? ""}
+                name="referred_by"
+                defaultValue={profile?.referred_by ?? ""}
                 className="w-full rounded-lg border border-orion-navy-200 px-3 py-2 text-sm"
               />
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-orion-navy-400">
-                Curso
+                Referencia de derivación
               </label>
               <input
-                name="school_grade"
-                defaultValue={profile?.school_grade ?? ""}
+                name="referral_reference"
+                defaultValue={profile?.referral_reference ?? ""}
                 className="w-full rounded-lg border border-orion-navy-200 px-3 py-2 text-sm"
               />
             </div>
             <div className="sm:col-span-2">
               <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-orion-navy-400">
-                Contacto del centro
-              </label>
-              <input
-                name="school_contact"
-                defaultValue={profile?.school_contact ?? ""}
-                className="w-full rounded-lg border border-orion-navy-200 px-3 py-2 text-sm"
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-orion-navy-400">
-                Dificultades comunicadas
+                Síntomas comunicados
               </label>
               <textarea
-                name="school_reported_difficulties"
-                defaultValue={profile?.school_reported_difficulties ?? ""}
+                name="reported_symptoms"
+                defaultValue={profile?.reported_symptoms ?? ""}
                 rows={2}
                 className="w-full rounded-lg border border-orion-navy-200 px-3 py-2 text-sm"
               />
             </div>
+            <div>
+              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-orion-navy-400">
+                Fecha de derivación
+              </label>
+              <input
+                type="date"
+                name="referral_date"
+                defaultValue={profile?.referral_date ?? ""}
+                className="w-full rounded-lg border border-orion-navy-200 px-3 py-2 text-sm"
+              />
+            </div>
           </div>
-
-          <label className="flex items-center gap-2 text-sm text-orion-navy-800">
-            <input
-              type="checkbox"
-              name="needs_school_coordination"
-              defaultChecked={profile?.needs_school_coordination ?? false}
-              className="h-4 w-4"
-            />
-            Necesita coordinación con el centro
-          </label>
 
           {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 
@@ -101,35 +105,39 @@ export default function PrismaSchoolCard({
         </form>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-orion-navy-400">Colegio</p>
-            <p className="text-sm text-orion-navy-900">{profile?.school_name || "—"}</p>
-          </div>
-          <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-orion-navy-400">Curso</p>
-            <p className="text-sm text-orion-navy-900">{profile?.school_grade || "—"}</p>
-          </div>
           <div className="sm:col-span-2">
             <p className="text-xs font-medium uppercase tracking-wide text-orion-navy-400">
-              Contacto del centro
-            </p>
-            <p className="text-sm text-orion-navy-900">{profile?.school_contact || "—"}</p>
-          </div>
-          <div className="sm:col-span-2">
-            <p className="text-xs font-medium uppercase tracking-wide text-orion-navy-400">
-              Dificultades comunicadas
+              Motivo de consulta
             </p>
             <p className="whitespace-pre-wrap text-sm text-orion-navy-900">
-              {profile?.school_reported_difficulties || "—"}
+              {profile?.consultation_reason || "—"}
             </p>
+          </div>
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-orion-navy-400">
+              Quién deriva
+            </p>
+            <p className="text-sm text-orion-navy-900">{profile?.referred_by || "—"}</p>
+          </div>
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-orion-navy-400">
+              Referencia de derivación
+            </p>
+            <p className="text-sm text-orion-navy-900">{profile?.referral_reference || "—"}</p>
           </div>
           <div className="sm:col-span-2">
             <p className="text-xs font-medium uppercase tracking-wide text-orion-navy-400">
-              Necesidad de coordinación con el centro
+              Síntomas comunicados
             </p>
-            <p className="text-sm text-orion-navy-900">
-              {profile?.needs_school_coordination ? "Sí" : "No"}
+            <p className="whitespace-pre-wrap text-sm text-orion-navy-900">
+              {profile?.reported_symptoms || "—"}
             </p>
+          </div>
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-orion-navy-400">
+              Fecha de derivación
+            </p>
+            <p className="text-sm text-orion-navy-900">{profile?.referral_date || "—"}</p>
           </div>
         </div>
       )}

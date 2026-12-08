@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { useCloseOnSuccess } from "@/lib/useCloseOnSuccess";
-import { createGuardian, type GuardianFormState } from "./prismaActions";
+import { createGuardian, type GuardianFormState } from "./actions";
 import { CREATE_ACTION_CLASSES } from "@/lib/ui/buttonStyles";
 
 const initialState: GuardianFormState = { error: null, success: false };

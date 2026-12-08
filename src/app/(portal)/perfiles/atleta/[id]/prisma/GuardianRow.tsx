@@ -2,7 +2,7 @@
 
 import { useActionState, useState, useTransition } from "react";
 import { useCloseOnSuccess } from "@/lib/useCloseOnSuccess";
-import { updateGuardian, deleteGuardian, type GuardianFormState } from "./prismaActions";
+import { updateGuardian, deleteGuardian, type GuardianFormState } from "./actions";
 import type { PrismaGuardian } from "@/lib/data/prisma";
 
 const initialState: GuardianFormState = { error: null, success: false };
@@ -118,7 +118,7 @@ export default function GuardianRow({ guardian }: { guardian: PrismaGuardian }) 
               </span>
             )}
             {guardian.can_pickup && (
-              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+              <span className="rounded-full bg-orion-pistachio-200 px-2 py-0.5 text-[11px] font-medium text-orion-navy-700">
                 Autorizado a recoger
               </span>
             )}

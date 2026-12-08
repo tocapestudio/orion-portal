@@ -162,7 +162,7 @@ export async function getLastVisitedProfileIfAccessible(
       .select("id, full_name, short_id, profile_image")
       .eq("id", athleteId)
       .maybeSingle(),
-    supabase.from("athlete_programs").select("program_id").eq("athlete_id", athleteId),
+    supabase.from("athlete_programs").select("program_id").eq("athlete_id", athleteId).eq("status", "active"),
     supabase.from("programs").select("id, label"),
   ]);
 

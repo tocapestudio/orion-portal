@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { useCloseOnSuccess } from "@/lib/useCloseOnSuccess";
-import { savePrismaTherapyPlan, type PrismaFormState } from "./prismaActions";
+import { savePrismaTherapyPlan, type PrismaFormState } from "./actions";
 import { PRISMA_PROCESS_STATUSES, prismaProcessStatusLabel } from "@/lib/prismaStatus";
 import type { PrismaProfile } from "@/lib/data/prisma";
 

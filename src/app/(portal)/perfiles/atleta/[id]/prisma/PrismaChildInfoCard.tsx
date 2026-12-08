@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { useCloseOnSuccess } from "@/lib/useCloseOnSuccess";
-import { savePrismaChildInfo, type PrismaFormState } from "./prismaActions";
+import { savePrismaChildInfo, type PrismaFormState } from "./actions";
 import type { PrismaProfile } from "@/lib/data/prisma";
 
 const initialState: PrismaFormState = { error: null, success: false };

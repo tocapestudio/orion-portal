@@ -121,20 +121,20 @@ function ReactionTimeBars({ times }: { times: number[] | null }) {
           return (
             <div key={i} className="flex items-center gap-2 text-xs">
               <span
-                className={`w-20 shrink-0 ${isFastest ? "font-semibold text-orion-accent" : "text-orion-navy-500"}`}
+                className={`w-20 shrink-0 ${isFastest ? "font-semibold text-orion-pistachio-700" : "text-orion-navy-500"}`}
               >
                 Intento {i + 1}
                 {isFastest && " ⚡"}
               </span>
               <div className="h-2 flex-1 overflow-hidden rounded-full bg-orion-navy-100">
                 <div
-                  className={`h-full rounded-full ${isFastest ? "bg-orion-accent" : "bg-orion-sky"}`}
+                  className={`h-full rounded-full ${isFastest ? "bg-orion-pistachio-600" : "bg-orion-sky"}`}
                   style={{ width: `${max > 0 ? (t / max) * 100 : 0}%` }}
                 />
               </div>
               <span
                 className={`w-14 shrink-0 text-right font-medium ${
-                  isFastest ? "text-orion-accent" : "text-orion-navy-800"
+                  isFastest ? "text-orion-pistachio-700" : "text-orion-navy-800"
                 }`}
               >
                 {t} ms
@@ -465,7 +465,7 @@ function ExerciseRow({
       <div className="flex shrink-0 items-center gap-3">
         <div className="text-right">
           <p className="text-[10px] uppercase tracking-wide text-orion-navy-400">Mejor resultado</p>
-          <p className="text-sm font-semibold text-orion-accent">{record ? record.headline : "Sin récord disponible"}</p>
+          <p className="text-sm font-semibold text-orion-pistachio-700">{record ? record.headline : "Sin récord disponible"}</p>
         </div>
         <span aria-hidden className="text-lg text-orion-navy-300">
           ›

@@ -10,7 +10,7 @@ const LABELS: Record<AthleteProfessionalStatus, string> = {
 };
 
 const STYLES: Record<AthleteProfessionalStatus, string> = {
-  active: "bg-emerald-100 text-emerald-700",
+  active: "bg-orion-pistachio-200 text-orion-navy-700",
   inactive: "bg-orion-navy-100 text-orion-navy-600",
   ended: "bg-red-100 text-red-700",
 };

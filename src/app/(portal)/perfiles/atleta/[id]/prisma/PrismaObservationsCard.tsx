@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { createPrismaProfessionalNote, type PrismaFormState } from "./prismaActions";
+import { createPrismaProfessionalNote, type PrismaFormState } from "./actions";
 import { CREATE_ACTION_CLASSES } from "@/lib/ui/buttonStyles";
 import type { PrismaGuardianNoteRow, PrismaProfessionalNoteRow } from "@/lib/data/prisma";
 

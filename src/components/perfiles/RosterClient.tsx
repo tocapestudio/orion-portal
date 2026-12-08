@@ -7,6 +7,7 @@ import type { Program } from "@/lib/data/programs";
 import StatusToggle from "./StatusToggle";
 import Avatar from "@/components/ui/Avatar";
 import { CREATE_ACTION_CLASSES } from "@/lib/ui/buttonStyles";
+import { PROGRAM_VISUAL, PROGRAM_VISUAL_FALLBACK } from "@/lib/programMeta";
 
 type SortKey = "name_asc" | "name_desc" | "orion_asc" | "orion_desc";
 type StatusFilter = "all" | "active" | "inactive";
@@ -35,22 +36,24 @@ export default function RosterClient({
   );
 
   /** "Miguelturreño Femenino · KERATOS · Fisioterapeuta · AVANZA" — dato
-   * extra solo cuando aplica (club en Keratos, profesion en Avanza). */
-  const programSummary = (a: AthleteRosterRow) =>
-    a.programIds
-      .map((pid) => {
-        const label = (programLabel.get(pid) ?? pid).toUpperCase();
-        if (pid === "keratos") {
-          const club = clubByAthleteId[a.id];
-          return club ? `${club} · ${label}` : label;
-        }
-        if (pid === "avanza") {
-          const occupation = occupationByAthleteId[a.id];
-          return occupation ? `${occupation} · ${label}` : label;
-        }
-        return label;
-      })
-      .join("  ·  ");
+   * extra solo cuando aplica (club en Keratos, profesion en Avanza).
+   * Devuelve segmentos (no un string ya unido) para poder anteponer el
+   * punto de color de cada programa (identidad cromática de programa) -
+   * el texto plano equivalente sigue disponible via `title` (tooltip),
+   * para no perder esa información en una sola línea. */
+  const programSegments = (a: AthleteRosterRow) =>
+    a.programIds.map((pid) => {
+      const label = (programLabel.get(pid) ?? pid).toUpperCase();
+      if (pid === "keratos") {
+        const club = clubByAthleteId[a.id];
+        return { pid, text: club ? `${club} · ${label}` : label };
+      }
+      if (pid === "avanza") {
+        const occupation = occupationByAthleteId[a.id];
+        return { pid, text: occupation ? `${occupation} · ${label}` : label };
+      }
+      return { pid, text: label };
+    });
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -93,7 +96,15 @@ export default function RosterClient({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscar por nombre o ORION ID"
-          className="w-full rounded-lg border border-orion-navy-200 bg-white px-4 py-2 text-sm text-orion-navy-900 outline-none focus:border-orion-navy-500 focus:ring-2 focus:ring-orion-navy-200 lg:w-72 lg:shrink-0"
+          // lg:w-72 (288px) original dejaba el conjunto de controles mas
+          // ancho que el contenedor (max-w-[1080px] en
+          // perfiles/page.tsx), empujando "+ Nuevo" fuera de la fila.
+          // w-56 (224px) lo arreglaba pero cortaba el placeholder -
+          // w-64 (256px): +32px sobre w-56, el margen ya confirmado
+          // (~226px libres con w-56, ver lg:ml-auto en "+ Nuevo" mas
+          // abajo) deja de sobra para absorberlo sin que la fila vuelva
+          // a desbordar. Ningun otro control tocado.
+          className="w-full rounded-lg border border-orion-navy-200 bg-white px-4 py-2 text-sm text-orion-navy-900 outline-none focus:border-orion-navy-500 focus:ring-2 focus:ring-orion-navy-200 lg:w-64 lg:shrink-0"
         />
 
         <div className="flex flex-wrap items-center gap-2 text-xs lg:flex-nowrap">
@@ -162,8 +173,21 @@ export default function RosterClient({
               <Avatar src={a.profile_image} size={36} />
               <div className="min-w-0">
                 <p className="truncate font-medium text-orion-navy-900">{a.full_name}</p>
-                <p className="truncate text-xs text-orion-navy-500" title={programSummary(a)}>
-                  {programSummary(a)}
+                <p
+                  className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-orion-navy-500"
+                  title={programSegments(a).map((s) => s.text).join("  ·  ")}
+                >
+                  {programSegments(a).map((s) => (
+                    <span key={s.pid} className="inline-flex items-center gap-1">
+                      <span
+                        aria-hidden
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                          (PROGRAM_VISUAL[s.pid] ?? PROGRAM_VISUAL_FALLBACK).dot
+                        }`}
+                      />
+                      {s.text}
+                    </span>
+                  ))}
                 </p>
               </div>
             </div>

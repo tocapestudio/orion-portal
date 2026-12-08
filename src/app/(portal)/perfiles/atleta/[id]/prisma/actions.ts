@@ -41,7 +41,7 @@ export async function savePrismaChildInfo(
   );
 
   if (error) return { error: `No se pudo guardar: ${error.message}`, success: false };
-  revalidatePath(`/perfiles/atleta/${athleteId}/general`);
+  revalidatePath(`/perfiles/atleta/${athleteId}/prisma`);
   return { error: null, success: true };
 }
 
@@ -67,7 +67,7 @@ export async function savePrismaSchoolInfo(
   );
 
   if (error) return { error: `No se pudo guardar: ${error.message}`, success: false };
-  revalidatePath(`/perfiles/atleta/${athleteId}/general`);
+  revalidatePath(`/perfiles/atleta/${athleteId}/prisma`);
   return { error: null, success: true };
 }
 
@@ -93,7 +93,7 @@ export async function savePrismaReferralInfo(
   );
 
   if (error) return { error: `No se pudo guardar: ${error.message}`, success: false };
-  revalidatePath(`/perfiles/atleta/${athleteId}/general`);
+  revalidatePath(`/perfiles/atleta/${athleteId}/prisma`);
   return { error: null, success: true };
 }
 
@@ -118,7 +118,7 @@ export async function savePrismaTherapyPlan(
   );
 
   if (error) return { error: `No se pudo guardar: ${error.message}`, success: false };
-  revalidatePath(`/perfiles/atleta/${athleteId}/general`);
+  revalidatePath(`/perfiles/atleta/${athleteId}/prisma`);
   return { error: null, success: true };
 }
 
@@ -164,7 +164,7 @@ export async function createGuardian(
   });
 
   if (error) return { error: `No se pudo crear el tutor: ${error.message}`, success: false };
-  revalidatePath(`/perfiles/atleta/${athleteId}/general`);
+  revalidatePath(`/perfiles/atleta/${athleteId}/prisma`);
   return { error: null, success: true };
 }
 
@@ -203,7 +203,7 @@ export async function updateGuardian(
     .eq("id", id);
 
   if (error) return { error: `No se pudo guardar: ${error.message}`, success: false };
-  revalidatePath(`/perfiles/atleta/${athleteId}/general`);
+  revalidatePath(`/perfiles/atleta/${athleteId}/prisma`);
   return { error: null, success: true };
 }
 
@@ -214,7 +214,7 @@ export async function deleteGuardian(
   const supabase = await createClient();
   const { error } = await supabase.from("prisma_guardians").delete().eq("id", guardianId);
   if (error) return { error: `No se pudo eliminar: ${error.message}` };
-  revalidatePath(`/perfiles/atleta/${athleteId}/general`);
+  revalidatePath(`/perfiles/atleta/${athleteId}/prisma`);
   return { error: null };
 }
 
@@ -240,6 +240,6 @@ export async function createPrismaProfessionalNote(
   });
 
   if (error) return { error: `No se pudo guardar: ${error.message}`, success: false };
-  revalidatePath(`/perfiles/atleta/${athleteId}/general`);
+  revalidatePath(`/perfiles/atleta/${athleteId}/prisma`);
   return { error: null, success: true };
 }

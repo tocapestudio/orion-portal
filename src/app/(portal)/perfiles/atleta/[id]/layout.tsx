@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getAthleteById, getInternalCode, getAthleteStatus } from "@/lib/data/athletes";
-import { getPrograms, getAthleteProgramIds } from "@/lib/data/programs";
+import { getPrograms, getAthleteProgramParticipations } from "@/lib/data/programs";
 import { getAthleteInvitations } from "@/lib/data/invitations";
 import ProfileTabs from "@/components/perfiles/ProfileTabs";
 import StatusToggle from "@/components/perfiles/StatusToggle";
@@ -23,13 +23,18 @@ export default async function AthleteLayout({
   const athlete = await getAthleteById(id);
   if (!athlete) notFound();
 
-  const [internalCode, programs, programIds, status, invitations] = await Promise.all([
+  const [internalCode, programs, participations, status, invitations] = await Promise.all([
     getInternalCode(id),
     getPrograms(),
-    getAthleteProgramIds(id),
+    getAthleteProgramParticipations(id),
     getAthleteStatus(id),
     getAthleteInvitations(id),
   ]);
+  // programIds (activos) se deriva de participations en vez de volver a
+  // consultar core.athlete_programs con getAthleteProgramIds - misma
+  // tabla, una sola consulta (Fase 2B: "no duplicar consultas
+  // innecesariamente si pueden reutilizarse de forma segura").
+  const programIds = participations.filter((p) => p.status === "active").map((p) => p.programId);
   const athletePrograms = programs.filter((p) => programIds.includes(p.id));
 
   return (
@@ -78,6 +83,7 @@ export default async function AthleteLayout({
                       athlete={athlete}
                       programs={programs}
                       programIds={programIds}
+                      participations={participations}
                     />
                   </div>
                 </div>
@@ -89,7 +95,7 @@ export default async function AthleteLayout({
               </div>
             </div>
 
-            <ProfileTabs athleteId={id} />
+            <ProfileTabs athleteId={id} programs={programs} participations={participations} />
           </div>
 
           <div className="flex w-56 shrink-0 flex-col items-center justify-center gap-2 rounded-xl border border-orion-navy-100 bg-white p-3 text-center">

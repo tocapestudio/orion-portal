@@ -55,9 +55,17 @@ export async function createAthlete(
   }
 
   if (programIds.length > 0) {
-    await supabase
-      .from("athlete_programs")
-      .insert(programIds.map((program_id) => ({ athlete_id: athleteId, program_id })));
+    // Alta real del atleta ahora mismo - a diferencia de una fila ya
+    // existente que se reescribiera, aquí SÍ conocemos con certeza la
+    // fecha de inicio real de esta primera participación.
+    await supabase.from("athlete_programs").insert(
+      programIds.map((program_id) => ({
+        athlete_id: athleteId,
+        program_id,
+        status: "active",
+        started_at: new Date().toISOString(),
+      }))
+    );
   }
 
   // Se lee short_id (el entero secuencial autogenerado por Postgres,
