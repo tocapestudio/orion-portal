@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { archiveLegacyProfile } from "@/lib/legacyProfileSync";
+import { resolveAthletePhotoUrls } from "@/lib/data/athletes";
 
 export type AthleteProfessionalStatus = "active" | "inactive" | "ended";
 
@@ -141,42 +142,53 @@ export interface LastVisitedProfileResult {
 }
 
 /**
- * Verifica que el "ultimo perfil visitado" guardado en localStorage siga
- * existiendo y siga siendo accesible para el profesional actual. No hace
- * falta ninguna comprobacion manual de permisos: la RLS de core.athletes
- * ya limita el select a los atletas de este profesional — si no hay
- * acceso (o el atleta se borro), la consulta simplemente no devuelve
- * fila y se trata igual que "ya no existe". Devuelve datos frescos, no
- * los que habia en localStorage, por si el nombre cambio desde la
- * ultima visita.
+ * Verifica que los "ultimos perfiles visitados" guardados en localStorage
+ * (hasta 5, ver lib/lastVisitedProfile.ts) sigan existiendo y sigan siendo
+ * accesibles para el profesional actual. No hace falta ninguna
+ * comprobacion manual de permisos: la RLS de core.athletes ya limita el
+ * select a los atletas de este profesional — el que no tenga acceso (o se
+ * haya borrado) simplemente no aparece en el resultado, igual que "ya no
+ * existe". Devuelve datos frescos, no los que habia en localStorage, por
+ * si el nombre cambio desde la ultima visita. Conserva el ORDEN de
+ * `athleteIds` (mas reciente primero) - nunca reordena por id ni por
+ * ningun otro criterio.
  */
-export async function getLastVisitedProfileIfAccessible(
-  athleteId: string
-): Promise<LastVisitedProfileResult | null> {
-  if (!athleteId) return null;
+export async function getLastVisitedProfilesIfAccessible(
+  athleteIds: string[]
+): Promise<LastVisitedProfileResult[]> {
+  if (athleteIds.length === 0) return [];
   const supabase = await createClient();
 
-  const [{ data: athlete }, { data: programRows }, { data: allPrograms }] = await Promise.all([
+  const [{ data: athletes }, { data: programRows }, { data: allPrograms }] = await Promise.all([
+    supabase.from("athletes").select("id, full_name, short_id, profile_image").in("id", athleteIds),
     supabase
-      .from("athletes")
-      .select("id, full_name, short_id, profile_image")
-      .eq("id", athleteId)
-      .maybeSingle(),
-    supabase.from("athlete_programs").select("program_id").eq("athlete_id", athleteId).eq("status", "active"),
+      .from("athlete_programs")
+      .select("athlete_id, program_id")
+      .in("athlete_id", athleteIds)
+      .eq("status", "active"),
     supabase.from("programs").select("id, label"),
   ]);
 
-  if (!athlete) return null;
-
-  const programIds = (programRows ?? []).map((r) => r.program_id);
+  const athleteById = new Map((athletes ?? []).map((a) => [a.id, a]));
   const labelById = new Map((allPrograms ?? []).map((p) => [p.id, p.label]));
-  const programLabel = programIds.length > 0 ? (labelById.get(programIds[0]) ?? null) : null;
+  const programIdByAthlete = new Map<string, string>();
+  for (const row of programRows ?? []) {
+    if (!programIdByAthlete.has(row.athlete_id)) programIdByAthlete.set(row.athlete_id, row.program_id);
+  }
+  const photoUrls = await resolveAthletePhotoUrls((athletes ?? []).map((a) => a.profile_image));
 
-  return {
-    athleteId: athlete.id,
-    fullName: athlete.full_name,
-    shortId: athlete.short_id,
-    profileImage: athlete.profile_image,
-    programLabel,
-  };
+  return athleteIds.flatMap((id) => {
+    const athlete = athleteById.get(id);
+    if (!athlete) return [];
+    const programId = programIdByAthlete.get(id);
+    return [
+      {
+        athleteId: athlete.id,
+        fullName: athlete.full_name,
+        shortId: athlete.short_id,
+        profileImage: athlete.profile_image ? photoUrls.get(athlete.profile_image) ?? null : null,
+        programLabel: programId ? labelById.get(programId) ?? null : null,
+      },
+    ];
+  });
 }

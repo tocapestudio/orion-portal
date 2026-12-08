@@ -9,7 +9,7 @@ import RemoveAthleteButton from "@/components/perfiles/RemoveAthleteButton";
 import SecondaryScreenShell from "@/components/layout/SecondaryScreenShell";
 import LastVisitedProfileTracker from "@/components/perfiles/LastVisitedProfileTracker";
 import InviteSection from "./general/InviteSection";
-import ProfilePhotoViewer from "@/components/perfiles/ProfilePhotoViewer";
+import AthletePhotoEditor from "./AthletePhotoEditor";
 import ProgramBadgesEditor from "./ProgramBadgesEditor";
 
 export default async function AthleteLayout({
@@ -68,7 +68,7 @@ export default async function AthleteLayout({
           <div className="min-w-0 flex-1 space-y-4 rounded-xl border border-orion-navy-100 bg-white p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
-                <ProfilePhotoViewer src={athlete.profile_image} size={56} />
+                <AthletePhotoEditor athleteId={id} src={athlete.profile_image} size={56} />
                 <div className="min-w-0">
                   <h2 className="truncate text-xl font-bold text-orion-navy-900">
                     {athlete.full_name}

@@ -1,7 +1,48 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/types/database.types";
+import { isStoredAthletePhotoPath } from "@/lib/validation/athletePhoto";
 
 export type Athlete = Database["core"]["Tables"]["athletes"]["Row"];
+
+/** Bucket privado (propuesto, todavía no creado - ver propuesta de
+ * infraestructura) - sin URLs públicas, siempre servida vía URL firmada
+ * (ver resolveAthletePhotoUrls), mismo patrón que BOARD_MEDIA_BUCKET
+ * (perfil.ts) / MATERIAL_IMAGE_BUCKET (physicalMaterials.ts). */
+export const ATHLETE_PHOTO_BUCKET = "athlete-photos";
+const PHOTO_SIGNED_URL_TTL_SECONDS = 60 * 60;
+
+/**
+ * Resuelve profile_image a una URL realmente servible, por lotes.
+ * Compatibilidad con valores antiguos (requisito explícito): si el
+ * valor ya es una URL absoluta (http/https), se devuelve tal cual, sin
+ * firmar - solo las rutas de Storage reales (ver
+ * isStoredAthletePhotoPath) pasan por createSignedUrls. Los paths sin
+ * URL firmada (error puntual de Storage, o el objeto ya no existe)
+ * simplemente no aparecen en el mapa - un avatar roto no debe romper el
+ * listado completo (mismo criterio que getSignedMaterialImageUrls en
+ * physicalMaterials.ts). El mapa se indexa por el VALOR original de
+ * profile_image (path o URL), nunca por athleteId, para poder resolver
+ * en un único lote sin acoplarse a qué fila pertenece cada valor.
+ */
+export async function resolveAthletePhotoUrls(values: (string | null)[]): Promise<Map<string, string>> {
+  const resolved = new Map<string, string>();
+  const storagePaths: string[] = [];
+  for (const value of values) {
+    if (!value) continue;
+    if (isStoredAthletePhotoPath(value)) storagePaths.push(value);
+    else resolved.set(value, value);
+  }
+  if (storagePaths.length === 0) return resolved;
+
+  const supabase = await createClient();
+  const { data } = await supabase.storage
+    .from(ATHLETE_PHOTO_BUCKET)
+    .createSignedUrls(storagePaths, PHOTO_SIGNED_URL_TTL_SECONDS);
+  for (const s of data ?? []) {
+    if (s.signedUrl && s.path) resolved.set(s.path, s.signedUrl);
+  }
+  return resolved;
+}
 
 /**
  * getMyActiveAthleteIds() vive en su propio archivo (./athleteOwnership)
@@ -58,7 +99,10 @@ export async function getAthleteById(id: string): Promise<Athlete | null> {
 
   const { data, error } = await supabase.from("athletes").select("*").eq("id", id).maybeSingle();
   if (error) throw error;
-  return data ?? null;
+  if (!data || !data.profile_image) return data ?? null;
+
+  const urls = await resolveAthletePhotoUrls([data.profile_image]);
+  return { ...data, profile_image: urls.get(data.profile_image) ?? null };
 }
 
 /**
@@ -174,13 +218,15 @@ export async function getMyAthleteRoster(): Promise<AthleteRosterRow[]> {
     programsByAthlete.set(p.athlete_id, list);
   }
 
+  const photoUrls = await resolveAthletePhotoUrls((athletes ?? []).map((a) => a.profile_image));
+
   return (athletes ?? []).map((a) => ({
     id: a.id,
     full_name: a.full_name,
     short_id: a.short_id,
     status: "active",
     programIds: programsByAthlete.get(a.id) ?? [],
-    profile_image: a.profile_image,
+    profile_image: a.profile_image ? photoUrls.get(a.profile_image) ?? null : null,
   }));
 }
 

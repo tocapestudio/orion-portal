@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { getLastVisitedProfile } from "@/lib/lastVisitedProfile";
+import { getLastVisitedProfiles } from "@/lib/lastVisitedProfile";
 import {
-  getLastVisitedProfileIfAccessible,
+  getLastVisitedProfilesIfAccessible,
   type LastVisitedProfileResult,
 } from "@/app/(portal)/perfiles/actions";
 
@@ -89,9 +89,12 @@ export default function AthletePicker({
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const cached = getLastVisitedProfile();
+    // Solo el mas reciente (primero de la lista de hasta 3 que guarda
+    // lib/lastVisitedProfile.ts) - este boton sigue siendo "Último perfil
+    // visto", en singular, sin cambios de comportamiento aqui.
+    const cached = getLastVisitedProfiles()[0];
     if (!cached) return;
-    getLastVisitedProfileIfAccessible(cached.athleteId).then(setLastVisited);
+    getLastVisitedProfilesIfAccessible([cached.athleteId]).then((fresh) => setLastVisited(fresh[0] ?? null));
   }, []);
 
   useEffect(() => {
