@@ -144,7 +144,7 @@ export async function saveStimulusGeneratorDefaultConfig(config: Record<string, 
   if (existing) {
     const { error } = await supabase
       .from("tool_presets")
-      .update({ config: config as unknown as Json, updated_at: new Date().toISOString() })
+      .update({ config: config as unknown as NonNullable<Json>, updated_at: new Date().toISOString() })
       .eq("id", existing.id);
     return { error: error ? error.message : null };
   }
@@ -153,7 +153,7 @@ export async function saveStimulusGeneratorDefaultConfig(config: Record<string, 
     professional_id: user.id,
     tool_type: STIMULUS_PRESET_TOOL_TYPE,
     name: STIMULUS_PRESET_NAME,
-    config: config as unknown as Json,
+    config: config as unknown as NonNullable<Json>,
   });
   return { error: error ? error.message : null };
 }
