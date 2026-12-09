@@ -9,6 +9,7 @@ import {
   ToolboxIcon,
   ShieldCheckIcon,
 } from "./BibliotecaIcons";
+import { PageTitle, SectionLabel } from "@/components/ui/Typography";
 
 /**
  * Nueva arquitectura de la pantalla principal de Biblioteca (sustituye
@@ -61,7 +62,7 @@ export default function BibliotecaPage() {
         <div className="flex items-start gap-3">
           <NavIcon href="/biblioteca" className="mt-1 h-7 w-7 text-orion-navy-700" />
           <div>
-            <h1 className="text-3xl font-bold text-orion-navy-900">Biblioteca</h1>
+            <PageTitle>Biblioteca</PageTitle>
             <p className="text-sm text-orion-navy-500">Organiza tus recursos de entrenamiento visual</p>
           </div>
         </div>
@@ -91,9 +92,9 @@ export default function BibliotecaPage() {
         igual tamaño/importancia, mismas rutas/iconos/descripciones de
         siempre (Mis fichas ya no aparece aquí). */}
         <section>
-          <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-orion-navy-500">
+          <SectionLabel as="h2" className="mb-2">
             Mi espacio de trabajo
-          </h2>
+          </SectionLabel>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {WORKSPACE_ITEMS.map(({ href, label, description, Icon }) => (
               <Link
