@@ -2,6 +2,7 @@ import { getEvaluationTemplates } from "@/lib/data/library";
 import SecondaryScreenShell from "@/components/layout/SecondaryScreenShell";
 import { ClipboardCheckIcon } from "../BibliotecaIcons";
 import EvaluationsClient from "./EvaluationsClient";
+import { PageTitle } from "@/components/ui/Typography";
 
 export default async function MisEvaluacionesPage() {
   const { own, defaults } = await getEvaluationTemplates();
@@ -13,7 +14,7 @@ export default async function MisEvaluacionesPage() {
         <div className="flex items-center gap-3">
           <ClipboardCheckIcon className="h-7 w-7 text-orion-navy-700" />
           <div>
-            <h1 className="text-3xl font-bold text-orion-navy-900">Mis evaluaciones</h1>
+            <PageTitle>Mis evaluaciones</PageTitle>
             <p className="text-sm text-orion-navy-500">Protocolos y evaluaciones</p>
           </div>
         </div>

@@ -10,6 +10,7 @@ import {
   type EvalTemplateFormState,
 } from "./actions";
 import { CREATE_ACTION_CLASSES } from "@/lib/ui/buttonStyles";
+import { SectionLabel } from "@/components/ui/Typography";
 import TemplateMeasuresEditor, {
   measureDraftFromRow,
   serializeMeasureDrafts,
@@ -292,9 +293,7 @@ export default function EvaluationsClient({
   return (
     <div className="space-y-6">
       <div className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-orion-navy-500">
-          Mis plantillas
-        </p>
+        <SectionLabel>Mis plantillas</SectionLabel>
         <CreateTemplateForm />
         {own.length === 0 && (
           <p className="py-4 text-center text-sm text-orion-navy-400">
@@ -309,9 +308,7 @@ export default function EvaluationsClient({
       </div>
 
       <div className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-orion-navy-500">
-          Plantillas predeterminadas
-        </p>
+        <SectionLabel>Plantillas predeterminadas</SectionLabel>
         <div className="space-y-2">
           {defaults.map((t) => (
             <TemplateRow key={t.id} template={t} editable={false} />

@@ -1,6 +1,7 @@
 "use client";
 
 import type { TemplateMeasureWithUsage } from "./actions";
+import { SectionLabel } from "@/components/ui/Typography";
 
 export interface MeasureDraft {
   id: string;
@@ -129,9 +130,7 @@ export default function TemplateMeasuresEditor({
 
   return (
     <div className="space-y-3 rounded-lg border border-orion-navy-200 bg-orion-navy-100/30 p-3">
-      <p className="text-xs font-semibold uppercase tracking-wide text-orion-navy-500">
-        Medidas de esta evaluación
-      </p>
+      <SectionLabel>Medidas de esta evaluación</SectionLabel>
 
       {measures.length === 0 && (
         <p className="text-xs text-orion-navy-400">Todavía no hay medidas definidas.</p>
