@@ -24,6 +24,7 @@ export type Database = {
           name: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           criteria?: Json | null
@@ -49,7 +50,7 @@ export type Database = {
           active: boolean
           category: string | null
           created_by: string | null
-          default_config: Json
+          default_config: NonNullable<Json>
           description: string | null
           id: string
           manual_fields_schema: Json | null
@@ -59,11 +60,12 @@ export type Database = {
           nature: string | null
           objective: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category?: string | null
           created_by?: string | null
-          default_config?: Json
+          default_config?: NonNullable<Json>
           description?: string | null
           id?: string
           manual_fields_schema?: Json | null
@@ -77,7 +79,7 @@ export type Database = {
           active?: boolean
           category?: string | null
           created_by?: string | null
-          default_config?: Json
+          default_config?: NonNullable<Json>
           description?: string | null
           id?: string
           manual_fields_schema?: Json | null
@@ -126,6 +128,7 @@ export type Database = {
           status: string
           training_plan_id: string | null
         }
+        ComputedFields: never
         Insert: {
           activity_catalog_id: string
           athlete_id: string
@@ -198,6 +201,7 @@ export type Database = {
           athlete_id: string
           earned_at: string
         }
+        ComputedFields: never
         Insert: {
           achievement_id: string
           athlete_id: string
@@ -236,6 +240,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           club_id: string
@@ -282,6 +287,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           created_at?: string
@@ -337,6 +343,7 @@ export type Database = {
           updated_by: string | null
           value_numeric: number | null
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           correction_type: string
@@ -411,13 +418,14 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           axis_deg?: number | null
           evaluation_id: string
           eye: string
           meridian: string
-          power_d?: number | null
+          power_d?: never
           radius_mm?: number | null
           source?: string
           source_evaluation_date?: string | null
@@ -431,7 +439,7 @@ export type Database = {
           evaluation_id?: string
           eye?: string
           meridian?: string
-          power_d?: number | null
+          power_d?: never
           radius_mm?: number | null
           source?: string
           source_evaluation_date?: string | null
@@ -483,6 +491,7 @@ export type Database = {
           updated_by: string | null
           value_numeric: number | null
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           evaluation_id: string
@@ -553,6 +562,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           axis_deg?: number | null
@@ -628,6 +638,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           add_vi?: number | null
           add_vp?: number | null
@@ -702,6 +713,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           ended_at?: string | null
@@ -803,6 +815,7 @@ export type Database = {
           status: string
           team_id: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           dorsal?: number | null
@@ -852,6 +865,7 @@ export type Database = {
           work_shift_type: string | null
           workplace: string | null
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           created_at?: string
@@ -905,6 +919,7 @@ export type Database = {
           short_id: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           birth_date?: string | null
           created_at?: string
@@ -972,6 +987,7 @@ export type Database = {
           position: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           board_post_id: string
           caption?: string | null
@@ -1013,6 +1029,7 @@ export type Database = {
           status: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           author_id: string
@@ -1063,6 +1080,7 @@ export type Database = {
           professional_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id: string
@@ -1117,6 +1135,7 @@ export type Database = {
           title: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id?: string | null
           athlete_id?: string | null
@@ -1218,6 +1237,7 @@ export type Database = {
           professional_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           body: string
@@ -1263,6 +1283,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           club_id: string
           ended_at?: string | null
@@ -1308,6 +1329,7 @@ export type Database = {
           migration_batch_id: string | null
           sport_id: string
         }
+        ComputedFields: never
         Insert: {
           club_id: string
           migration_batch_id?: string | null
@@ -1345,6 +1367,7 @@ export type Database = {
           name: string
           notes: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1373,6 +1396,7 @@ export type Database = {
           specialty: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           legacy_user_id?: string | null
@@ -1411,6 +1435,7 @@ export type Database = {
           participant_ids: string[]
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1434,6 +1459,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           club_id: string
           device_id: string
@@ -1477,7 +1503,7 @@ export type Database = {
       devices: {
         Row: {
           auth_user_id: string | null
-          config: Json
+          config: NonNullable<Json>
           credential_ref: string | null
           firmware_version: string | null
           id: string
@@ -1489,9 +1515,10 @@ export type Database = {
           serial_number: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           auth_user_id?: string | null
-          config?: Json
+          config?: NonNullable<Json>
           credential_ref?: string | null
           firmware_version?: string | null
           id?: string
@@ -1505,7 +1532,7 @@ export type Database = {
         }
         Update: {
           auth_user_id?: string | null
-          config?: Json
+          config?: NonNullable<Json>
           credential_ref?: string | null
           firmware_version?: string | null
           id?: string
@@ -1544,6 +1571,7 @@ export type Database = {
           value_category: string | null
           value_numeric: number | null
         }
+        ComputedFields: never
         Insert: {
           axis?: string | null
           component?: string | null
@@ -1619,6 +1647,7 @@ export type Database = {
           value_od: number | null
           value_os: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           custom_percentages?: Json | null
@@ -1704,6 +1733,7 @@ export type Database = {
           needs_laterality: boolean
           value_type: string
         }
+        ComputedFields: never
         Insert: {
           allowed_categories?: string[] | null
           component_options?: string[] | null
@@ -1776,6 +1806,7 @@ export type Database = {
           track_laterality: boolean
           track_success: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1855,6 +1886,7 @@ export type Database = {
           results: Json | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           date?: string
@@ -1919,6 +1951,7 @@ export type Database = {
           target_value: number | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           created_at?: string
@@ -1990,6 +2023,7 @@ export type Database = {
           used_at: string | null
           used_by: string | null
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           code?: string
@@ -2057,6 +2091,7 @@ export type Database = {
           sender_id: string
           sent_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           conversation_id: string
@@ -2103,6 +2138,7 @@ export type Database = {
           label: string
           requires_device: boolean
         }
+        ComputedFields: never
         Insert: {
           id: string
           label: string
@@ -2115,6 +2151,78 @@ export type Database = {
         }
         Relationships: []
       }
+      physical_materials: {
+        Row: {
+          category: string
+          created_at: string
+          description: string | null
+          id: string
+          image_path: string | null
+          location: string | null
+          manufacturer: string | null
+          model: string | null
+          name: string
+          observations: string | null
+          owner_id: string
+          quantity_available: number
+          quantity_in_repair: number
+          quantity_loaned: number
+          quantity_out_of_service: number
+          reference: string | null
+          total_quantity: number | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_path?: string | null
+          location?: string | null
+          manufacturer?: string | null
+          model?: string | null
+          name: string
+          observations?: string | null
+          owner_id: string
+          quantity_available?: number
+          quantity_in_repair?: number
+          quantity_loaned?: number
+          quantity_out_of_service?: number
+          reference?: string | null
+          total_quantity?: never
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_path?: string | null
+          location?: string | null
+          manufacturer?: string | null
+          model?: string | null
+          name?: string
+          observations?: string | null
+          owner_id?: string
+          quantity_available?: number
+          quantity_in_repair?: number
+          quantity_loaned?: number
+          quantity_out_of_service?: number
+          reference?: string | null
+          total_quantity?: never
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "physical_materials_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "professionals"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       points_ledger: {
         Row: {
           athlete_id: string
@@ -2126,6 +2234,7 @@ export type Database = {
           source_id: string | null
           source_type: string | null
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           awarded_by?: string | null
@@ -2174,6 +2283,7 @@ export type Database = {
           used_at: string | null
           used_by: string | null
         }
+        ComputedFields: never
         Insert: {
           code?: string
           created_by?: string | null
@@ -2240,6 +2350,7 @@ export type Database = {
           id: string
           note: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           created_at?: string
@@ -2292,6 +2403,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           can_pickup?: boolean
@@ -2350,6 +2462,7 @@ export type Database = {
           note: string
           professional_id: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           created_at?: string
@@ -2404,6 +2517,7 @@ export type Database = {
           therapy_frequency: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           consultation_reason?: string | null
@@ -2468,6 +2582,7 @@ export type Database = {
           specialty: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           legacy_user_id?: string | null
@@ -2513,6 +2628,7 @@ export type Database = {
           migration_batch_id: string | null
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -2540,6 +2656,7 @@ export type Database = {
           id: string
           label: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           description?: string | null
@@ -2567,6 +2684,7 @@ export type Database = {
           sex: string | null
           sport: string | null
         }
+        ComputedFields: never
         Insert: {
           activity_modality?: string | null
           age_range?: string | null
@@ -2606,6 +2724,7 @@ export type Database = {
           athlete_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           id?: string
@@ -2624,6 +2743,239 @@ export type Database = {
           },
         ]
       }
+      resource_folder_items: {
+        Row: {
+          added_at: string
+          folder_id: string
+          resource_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          added_at?: string
+          folder_id: string
+          resource_id: string
+        }
+        Update: {
+          added_at?: string
+          folder_id?: string
+          resource_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "resource_folder_items_folder_id_fkey"
+            columns: ["folder_id"]
+            isOneToOne: false
+            referencedRelation: "resource_folders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "resource_folder_items_resource_id_fkey"
+            columns: ["resource_id"]
+            isOneToOne: false
+            referencedRelation: "resources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      resource_folders: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          owner_id: string
+          parent_folder_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          owner_id: string
+          parent_folder_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          owner_id?: string
+          parent_folder_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "resource_folders_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "professionals"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "resource_folders_parent_folder_id_fkey"
+            columns: ["parent_folder_id"]
+            isOneToOne: false
+            referencedRelation: "resource_folders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      resource_images: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          owner_id: string
+          storage_path: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          owner_id: string
+          storage_path: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          owner_id?: string
+          storage_path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "resource_images_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "professionals"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      resource_version_image_refs: {
+        Row: {
+          resource_image_id: string
+          resource_version_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          resource_image_id: string
+          resource_version_id: string
+        }
+        Update: {
+          resource_image_id?: string
+          resource_version_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "resource_version_image_refs_resource_image_id_fkey"
+            columns: ["resource_image_id"]
+            isOneToOne: false
+            referencedRelation: "resource_images"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "resource_version_image_refs_resource_version_id_fkey"
+            columns: ["resource_version_id"]
+            isOneToOne: false
+            referencedRelation: "resource_versions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      resource_versions: {
+        Row: {
+          content: NonNullable<Json>
+          created_at: string
+          created_by: string
+          id: string
+          resource_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: NonNullable<Json>
+          created_at?: string
+          created_by: string
+          id?: string
+          resource_id: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          created_at?: string
+          created_by?: string
+          id?: string
+          resource_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "resource_versions_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "professionals"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "resource_versions_resource_id_fkey"
+            columns: ["resource_id"]
+            isOneToOne: false
+            referencedRelation: "resources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      resources: {
+        Row: {
+          archived_at: string | null
+          availability: string | null
+          created_at: string
+          current_version_id: string | null
+          id: string
+          owner_id: string | null
+          resource_type: string
+          status: string
+          title: string
+          trashed_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          availability?: string | null
+          created_at?: string
+          current_version_id?: string | null
+          id?: string
+          owner_id?: string | null
+          resource_type: string
+          status?: string
+          title: string
+          trashed_at?: string | null
+        }
+        Update: {
+          archived_at?: string | null
+          availability?: string | null
+          created_at?: string
+          current_version_id?: string | null
+          id?: string
+          owner_id?: string | null
+          resource_type?: string
+          status?: string
+          title?: string
+          trashed_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "resources_current_version_id_fkey"
+            columns: ["current_version_id"]
+            isOneToOne: false
+            referencedRelation: "resource_versions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "resources_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "professionals"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       results: {
         Row: {
           accuracy_percent: number | null
@@ -2633,7 +2985,7 @@ export type Database = {
           hit: boolean | null
           id: string
           idempotency_key: string | null
-          metrics: Json
+          metrics: NonNullable<Json>
           migration_batch_id: string | null
           raw_data: Json | null
           reaction_time_ms: number | null
@@ -2641,6 +2993,7 @@ export type Database = {
           source: string
           total_trials: number | null
         }
+        ComputedFields: never
         Insert: {
           accuracy_percent?: number | null
           created_by?: string | null
@@ -2649,7 +3002,7 @@ export type Database = {
           hit?: boolean | null
           id?: string
           idempotency_key?: string | null
-          metrics?: Json
+          metrics?: NonNullable<Json>
           migration_batch_id?: string | null
           raw_data?: Json | null
           reaction_time_ms?: number | null
@@ -2665,7 +3018,7 @@ export type Database = {
           hit?: boolean | null
           id?: string
           idempotency_key?: string | null
-          metrics?: Json
+          metrics?: NonNullable<Json>
           migration_batch_id?: string | null
           raw_data?: Json | null
           reaction_time_ms?: number | null
@@ -2703,6 +3056,7 @@ export type Database = {
           resource: string
           role_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           resource: string
@@ -2728,6 +3082,7 @@ export type Database = {
           id: string
           label: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           label: string
@@ -2738,12 +3093,49 @@ export type Database = {
         }
         Relationships: []
       }
+      saved_resources: {
+        Row: {
+          id: string
+          professional_id: string
+          resource_id: string
+          saved_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          professional_id: string
+          resource_id: string
+          saved_at?: string
+        }
+        Update: {
+          id?: string
+          professional_id?: string
+          resource_id?: string
+          saved_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_resources_professional_id_fkey"
+            columns: ["professional_id"]
+            isOneToOne: false
+            referencedRelation: "professionals"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "saved_resources_resource_id_fkey"
+            columns: ["resource_id"]
+            isOneToOne: false
+            referencedRelation: "resources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       session_activities: {
         Row: {
           activity_catalog_id: string
           actual_duration: string | null
           assignment_id: string | null
-          config_used: Json
+          config_used: NonNullable<Json>
           device_id: string | null
           id: string
           idempotency_key: string | null
@@ -2756,11 +3148,12 @@ export type Database = {
           session_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           activity_catalog_id: string
           actual_duration?: string | null
           assignment_id?: string | null
-          config_used?: Json
+          config_used?: NonNullable<Json>
           device_id?: string | null
           id?: string
           idempotency_key?: string | null
@@ -2777,7 +3170,7 @@ export type Database = {
           activity_catalog_id?: string
           actual_duration?: string | null
           assignment_id?: string | null
-          config_used?: Json
+          config_used?: NonNullable<Json>
           device_id?: string | null
           id?: string
           idempotency_key?: string | null
@@ -2843,6 +3236,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           device_id?: string | null
@@ -2907,6 +3301,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           name: string
@@ -2926,6 +3321,7 @@ export type Database = {
           status: string
           team_id: string
         }
+        ComputedFields: never
         Insert: {
           coach_id: string
           ended_at?: string | null
@@ -2968,6 +3364,7 @@ export type Database = {
           name: string
           sport_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           club_id: string
@@ -3003,7 +3400,7 @@ export type Database = {
       }
       tool_activities: {
         Row: {
-          config_used: Json
+          config_used: NonNullable<Json>
           ended_at: string | null
           group_observation: string | null
           id: string
@@ -3013,8 +3410,9 @@ export type Database = {
           status: string
           tool_type: string
         }
+        ComputedFields: never
         Insert: {
-          config_used: Json
+          config_used: NonNullable<Json>
           ended_at?: string | null
           group_observation?: string | null
           id?: string
@@ -3025,7 +3423,7 @@ export type Database = {
           tool_type: string
         }
         Update: {
-          config_used?: Json
+          config_used?: NonNullable<Json>
           ended_at?: string | null
           group_observation?: string | null
           id?: string
@@ -3056,6 +3454,7 @@ export type Database = {
           individual_observation: string | null
           tool_activity_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_mode: string
           activity_started_at: string
@@ -3095,7 +3494,7 @@ export type Database = {
       }
       tool_presets: {
         Row: {
-          config: Json
+          config: NonNullable<Json>
           created_at: string
           id: string
           name: string
@@ -3103,8 +3502,9 @@ export type Database = {
           tool_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          config: Json
+          config: NonNullable<Json>
           created_at?: string
           id?: string
           name: string
@@ -3113,7 +3513,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string
           id?: string
           name?: string
@@ -3143,6 +3543,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           description?: string | null
@@ -3197,6 +3598,7 @@ export type Database = {
           role_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           granted_at?: string
           granted_by?: string | null
@@ -3263,6 +3665,7 @@ export type Database = {
           serial_number: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           config?: Json | null
           firmware_version?: string | null
@@ -3301,6 +3704,7 @@ export type Database = {
           full_name: string | null
           id: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           full_name?: string | null
@@ -3315,6 +3719,7 @@ export type Database = {
       }
     }
     Functions: {
+      archive_resource: { Args: { p_resource_id: string }; Returns: undefined }
       athlete_id_of_session_activity: {
         Args: { p_id: string }
         Returns: string
@@ -3343,6 +3748,14 @@ export type Database = {
           valid: boolean
         }[]
       }
+      create_resource_version: {
+        Args: { p_content: Json; p_resource_id: string }
+        Returns: string
+      }
+      create_resource_with_version: {
+        Args: { p_content: Json; p_resource_type?: string }
+        Returns: string
+      }
       create_tool_activity: {
         Args: {
           p_config_used: Json
@@ -3353,7 +3766,7 @@ export type Database = {
         }
         Returns: string
       }
-      current_device_id: { Args: never; Returns: string }
+      current_device_id: { Args: Record<PropertyKey, never>; Returns: string }
       evaluation_template_measure_has_results: {
         Args: { measure_id: string }
         Returns: boolean
@@ -3362,6 +3775,10 @@ export type Database = {
       is_coach_of_team: { Args: { p_team_id: string }; Returns: boolean }
       is_guardian_of_athlete: {
         Args: { p_athlete_id: string }
+        Returns: boolean
+      }
+      is_owner_of_resource: {
+        Args: { p_resource_id: string }
         Returns: boolean
       }
       is_professional_of_athlete: {
@@ -3374,8 +3791,21 @@ export type Database = {
         Returns: boolean
       }
       is_self_athlete: { Args: { p_athlete_id: string }; Returns: boolean }
+      is_visible_resource: { Args: { p_resource_id: string }; Returns: boolean }
+      mark_resource_ready: {
+        Args: { p_resource_id: string }
+        Returns: undefined
+      }
       redeem_guardian_invitation: { Args: { p_code: string }; Returns: string }
       redeem_invitation: { Args: { p_code: string }; Returns: string }
+      resource_image_has_references: {
+        Args: { p_resource_image_id: string }
+        Returns: boolean
+      }
+      unarchive_resource: {
+        Args: { p_resource_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

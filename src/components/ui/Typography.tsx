@@ -55,11 +55,29 @@ export function PageTitle({
 }
 
 /**
- * Titulo de una pantalla de detalle/sub-pantalla - NUNCA se registra
- * como PageTitle (una pagina puede tener varios DetailTitle, o uno
- * sirviendo de unico encabezado real cuando no hay PageTitle). `as`
- * decide el nivel semantico correcto segun el contexto de cada pagina
- * (h2 por defecto; h3 si ya existe un h2 por encima en esa pantalla).
+ * Registra/desregistra en PageTitleProvider SOLO mientras este
+ * elemento esta montado - un componente propio en vez de llamar a
+ * usePageTitleRegistration() dentro de un `if` (violaria las Rules of
+ * Hooks: un hook nunca puede llamarse condicionalmente dentro del
+ * cuerpo de OTRO componente). Aqui es RENDERIZADO condicional (el
+ * patron normal de React), no una llamada a hook condicional: este
+ * componente en si siempre llama al hook de la misma forma cada vez
+ * que se renderiza - solo decide DetailTitle si renderizarlo o no.
+ */
+function DetailTitleH1Registration() {
+  usePageTitleRegistration();
+  return null;
+}
+
+/**
+ * Titulo de una pantalla de detalle/sub-pantalla. Por defecto (`h2`/
+ * `h3`) NUNCA se registra como titulo de pagina (una pantalla puede
+ * tener varios `DetailTitle`, o uno sirviendo de encabezado de seccion
+ * bajo un `PageTitle` real). Con `as="h1"` SI se registra - para
+ * pantallas de detalle sin `PageTitle` propio, donde este es el unico
+ * H1 real de la pagina (ver mis-materiales/[id]/page.tsx) - asi
+ * `SectionTitle` pasa a H2 automaticamente, igual que ya hace con
+ * `PageTitle`, sin necesidad de ninguna lista de rutas.
  */
 export function DetailTitle({
   as = "h2",
@@ -67,7 +85,12 @@ export function DetailTitle({
   ...props
 }: ComponentPropsWithoutRef<"h2"> & { as?: "h1" | "h2" | "h3" }) {
   const Tag: ElementType = as;
-  return <Tag className={`text-lg font-semibold text-orion-navy-900 ${className}`} {...props} />;
+  return (
+    <>
+      {as === "h1" && <DetailTitleH1Registration />}
+      <Tag className={`text-lg font-semibold text-orion-navy-900 ${className}`} {...props} />
+    </>
+  );
 }
 
 /**
