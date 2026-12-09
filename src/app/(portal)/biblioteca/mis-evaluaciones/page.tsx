@@ -11,8 +11,8 @@ export default async function MisEvaluacionesPage() {
     <SecondaryScreenShell
       fallbackHref="/biblioteca"
       backSlot={
-        <div className="flex items-center gap-3">
-          <ClipboardCheckIcon className="h-7 w-7 text-orion-navy-700" />
+        <div className="flex items-start gap-3">
+          <ClipboardCheckIcon className="mt-1 h-7 w-7 text-orion-navy-700" />
           <div>
             <PageTitle>Mis evaluaciones</PageTitle>
             <p className="text-sm text-orion-navy-500">Protocolos y evaluaciones</p>

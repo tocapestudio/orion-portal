@@ -13,8 +13,8 @@ export default async function MisMaterialesPage() {
     <SecondaryScreenShell
       fallbackHref="/biblioteca"
       backSlot={
-        <div className="flex items-center gap-3">
-          <ToolboxIcon className="h-7 w-7 text-orion-navy-700" />
+        <div className="flex items-start gap-3">
+          <ToolboxIcon className="mt-1 h-7 w-7 text-orion-navy-700" />
           <div>
             <PageTitle>Mis materiales</PageTitle>
             <p className="text-sm text-orion-navy-500">Inventario físico real de tu consulta</p>

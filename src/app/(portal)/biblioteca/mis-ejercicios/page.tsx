@@ -11,8 +11,8 @@ export default async function MisEjerciciosPage() {
     <SecondaryScreenShell
       fallbackHref="/biblioteca"
       backSlot={
-        <div className="flex items-center gap-3">
-          <ActivityIcon className="h-7 w-7 text-orion-navy-700" />
+        <div className="flex items-start gap-3">
+          <ActivityIcon className="mt-1 h-7 w-7 text-orion-navy-700" />
           <div>
             <PageTitle>Mis ejercicios</PageTitle>
             <p className="text-sm text-orion-navy-500">Ejercicios diseñados y guardados</p>

@@ -7,7 +7,7 @@ import {
   ClipboardCheckIcon,
   BooksStackIcon,
   ToolboxIcon,
-  ShieldCheckIcon,
+  BookOpenIcon,
 } from "./BibliotecaIcons";
 import { PageTitle, SectionLabel } from "@/components/ui/Typography";
 
@@ -80,7 +80,7 @@ export default function BibliotecaPage() {
           className="flex items-start gap-4 rounded-xl border border-orion-navy-100 bg-white p-5 shadow-sm transition hover:border-orion-pistachio-600 hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orion-navy-400 focus-visible:ring-offset-2"
         >
           <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-orion-pistachio-200">
-            <ShieldCheckIcon className="h-7 w-7 text-orion-pistachio-700" />
+            <BookOpenIcon className="h-7 w-7 text-orion-pistachio-700" />
           </div>
           <div className="min-w-0">
             <h3 className="text-lg font-semibold text-orion-navy-900">Recursos ORION</h3>
