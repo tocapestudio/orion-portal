@@ -29,6 +29,26 @@ export async function getMyExercises(): Promise<ActivityCatalogRow[]> {
   return data ?? [];
 }
 
+/**
+ * TODO el catálogo de ejercicios visibles (ORION Play/React/Tools +
+ * manuales de cualquier profesional) - usado SOLO como selector al
+ * añadir un elemento "ejercicio digital" en el constructor de "Mis
+ * sesiones". A diferencia de getMyExercises() (que acota a los propios
+ * manuales como alcance de esa pantalla), aquí el alcance real es "a
+ * qué puede apuntar una sesión", que es cualquier actividad visible por
+ * RLS ("lectura activity_catalog autenticados", sin acotar propietario).
+ */
+export async function getActivityCatalogForSessionPicker(): Promise<ActivityCatalogRow[]> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("activity_catalog")
+    .select("*")
+    .eq("active", true)
+    .order("modality_id")
+    .order("name");
+  return data ?? [];
+}
+
 export async function getEvaluationTemplates(nature?: "clinical" | "performance"): Promise<{
   own: EvaluationTemplateRow[];
   defaults: EvaluationTemplateRow[];

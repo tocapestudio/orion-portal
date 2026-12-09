@@ -1,49 +1,36 @@
-import Link from "next/link";
-import { getMySessions } from "@/lib/data/sessions";
+import { getMyResources, getMyTrashedResources } from "@/lib/data/resources";
 import SecondaryScreenShell from "@/components/layout/SecondaryScreenShell";
+import { BooksStackIcon } from "../BibliotecaIcons";
+import SesionesClient from "./SesionesClient";
 
+/**
+ * "Mis sesiones": rutinas/plantillas REUTILIZABLES diseñadas por el
+ * profesional (core.resources, resource_type='session') - NO el
+ * historial de ejecuciones reales de un atleta (eso sigue viviendo en
+ * core.sessions/session_activities/results, sin relación con esta
+ * pantalla). Mismo patrón que mis-fichas/page.tsx.
+ */
 export default async function MisSesionesPage() {
-  const sessions = await getMySessions();
+  const [resources, trashedResources] = await Promise.all([
+    getMyResources("session"),
+    getMyTrashedResources("session"),
+  ]);
 
   return (
-    <SecondaryScreenShell fallbackHref="/biblioteca">
-      <div className="mx-auto max-w-3xl space-y-4">
-        <p className="text-xs text-orion-navy-500">
-          Lectura real de <code>core.sessions</code> (sin catálogo/búsqueda todavía — pendiente
-          de cerrar el modelo de Diseñar). La creación de sesiones se hace en Diseñar → Crear
-          sesión, aún sin constructor.
-        </p>
-
-        {sessions.length === 0 ? (
-          <p className="rounded-xl border border-orion-navy-100 bg-white p-6 text-center text-sm text-orion-navy-400">
-            Todavía no hay sesiones registradas.
-          </p>
-        ) : (
-          <div className="space-y-2">
-            {sessions.map((s) => (
-              <div
-                key={s.id}
-                className="flex items-center justify-between rounded-lg border border-orion-navy-100 bg-white p-3 text-sm"
-              >
-                <div>
-                  <p className="font-medium text-orion-navy-900">
-                    {s.athleteName ?? "Sin atleta"} · {new Date(s.startedAt).toLocaleString("es-ES")}
-                  </p>
-                  <p className="text-xs text-orion-navy-500">
-                    {s.activityCount} actividad{s.activityCount === 1 ? "" : "es"} · iniciada por{" "}
-                    {s.initiatedBy} · {s.status}
-                  </p>
-                </div>
-                <Link
-                  href={`/perfiles/atleta/${s.athleteId}/historial`}
-                  className="text-xs font-medium text-orion-navy-600 hover:underline"
-                >
-                  Ver perfil →
-                </Link>
-              </div>
-            ))}
+    <SecondaryScreenShell
+      fallbackHref="/biblioteca"
+      backSlot={
+        <div className="flex items-start gap-3">
+          <BooksStackIcon className="mt-1 h-7 w-7 text-orion-navy-700" />
+          <div>
+            <h1 className="text-3xl font-bold text-orion-navy-900">Mis sesiones</h1>
+            <p className="text-sm text-orion-navy-500">Rutinas reutilizables para tus sesiones</p>
           </div>
-        )}
+        </div>
+      }
+    >
+      <div className="mx-auto max-w-4xl space-y-4">
+        <SesionesClient resources={resources} trashedResources={trashedResources} />
       </div>
     </SecondaryScreenShell>
   );
