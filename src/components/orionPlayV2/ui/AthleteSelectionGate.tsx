@@ -57,7 +57,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSelectedAthlete } from '@/lib/useSelectedAthlete'
-import { getSelectedAthleteIfAccessible } from '@/app/(portal)/visual-lab/play/selectedAthlete.actions'
+import { getSelectedAthleteIfAccessibleRetryable } from '@/app/(portal)/visual-lab/play/selectedAthlete.actions'
+import { retryOnStaleSession, isStaleSessionResult } from '@/lib/retryOnStaleSession'
 
 type GateStatus = 'checking' | 'redirecting' | 'error'
 
@@ -83,12 +84,20 @@ export default function AthleteSelectionGate({ exerciseId, children }: { exercis
 
     let cancelled = false
     setStatus('checking') // vuelve a "comprobando" en cada reintento, nunca se queda en 'error' a mitad
-    getSelectedAthleteIfAccessible(athleteId)
-      .then((result) => {
+    retryOnStaleSession(getSelectedAthleteIfAccessibleRetryable, athleteId)
+      .then((outcome) => {
         if (cancelled || redirectedRef.current) return
+        if (isStaleSessionResult(outcome)) {
+          // Fallo transitorio de renovacion de sesion, ya reintentado una
+          // vez sin exito (ver retryOnStaleSession): se trata igual que un
+          // fallo real de red/consulta (rama catch mas abajo) - nunca como
+          // "no accesible", nunca limpia la seleccion ni redirige.
+          setStatus('error')
+          return
+        }
         redirectedRef.current = true
         setStatus('redirecting')
-        if (result) {
+        if (outcome) {
           router.replace(`/visual-lab/play/${exerciseId}/${athleteId}`)
         } else {
           // Seleccion invalida/revocada: se limpia (nunca se conserva una

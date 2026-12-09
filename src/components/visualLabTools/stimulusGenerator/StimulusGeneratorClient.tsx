@@ -35,6 +35,7 @@ import {
   saveStimulusGeneratorDefaultConfig,
   getStimulusGeneratorDefaultConfig,
 } from "@/app/(portal)/visual-lab/tools/actions";
+import { retryOnStaleSession, isStaleSessionResult } from "@/lib/retryOnStaleSession";
 import {
   DEFAULT_STIMULUS_CONFIG,
   STIMULUS_GENERATOR_STORAGE_KEY,
@@ -616,8 +617,12 @@ export default function StimulusGeneratorClient() {
   const [presetSaveState, setPresetSaveState] = useState<SaveState>("idle");
   const [presetSaveError, setPresetSaveError] = useState<string | null>(null);
   /** 8o incremento: ver el efecto que consulta getStimulusGeneratorDefaultConfig
-   * mas abajo - explica por que existe este estado. */
-  const [presetLoadState, setPresetLoadState] = useState<"loading" | "loaded">("loading");
+   * mas abajo - explica por que existe este estado. 'error' (Bloque E):
+   * fallo real (red/consulta) o sesion caducada ya reintentada sin exito
+   * - nunca se confunde con "sin configuracion predeterminada guardada"
+   * (ese caso sigue siendo 'loaded', con el config local/por defecto). */
+  const [presetLoadState, setPresetLoadState] = useState<"loading" | "loaded" | "error">("loading");
+  const [presetReloadKey, setPresetReloadKey] = useState(0);
 
   const stageContainerRef = useRef<HTMLDivElement | null>(null);
   const stopRef = useRef(false);
@@ -655,21 +660,35 @@ export default function StimulusGeneratorClient() {
   // que la fuente predeterminada real la sustituya si corresponde.
   useEffect(() => {
     let cancelled = false;
-    getStimulusGeneratorDefaultConfig()
-      .then(({ config: dbConfig }) => {
+    // vuelve a 'loading' en cada reintento manual (presetReloadKey) - mismo
+    // caso ya aceptado en AthleteSelectionGate.tsx (setStatus('checking')).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPresetLoadState("loading");
+    retryOnStaleSession(getStimulusGeneratorDefaultConfig)
+      .then((result) => {
         if (cancelled) return;
-        if (dbConfig) {
-          const resolved = resolveStimulusGeneratorConfig(dbConfig);
+        if (isStaleSessionResult(result)) {
+          // Fallo transitorio de renovacion de sesion, ya reintentado una
+          // vez sin exito (ver retryOnStaleSession): se trata como un
+          // fallo real (misma rama que el catch), nunca como "sin
+          // configuracion predeterminada guardada".
+          setPresetLoadState("error");
+          return;
+        }
+        if (result.config) {
+          const resolved = resolveStimulusGeneratorConfig(result.config);
           if (resolved) setConfig(resolved);
         }
+        setPresetLoadState("loaded");
       })
-      .finally(() => {
-        if (!cancelled) setPresetLoadState("loaded");
+      .catch(() => {
+        if (cancelled) return;
+        setPresetLoadState("error");
       });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [presetReloadKey]);
 
   // Vista previa: sin cambios de logica respecto al incremento anterior.
   useEffect(() => {
@@ -930,6 +949,22 @@ export default function StimulusGeneratorClient() {
   // que mostrar todavia).
   if (presetLoadState === "loading") {
     return <div className="py-16 text-center text-sm text-orion-navy-400">Cargando configuración…</div>;
+  }
+
+  if (presetLoadState === "error") {
+    return (
+      <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-sm text-red-700">
+        <p className="font-semibold">No se pudo comprobar tu configuración predeterminada.</p>
+        <p className="mt-1 text-red-600">Inténtalo de nuevo en unos segundos.</p>
+        <button
+          type="button"
+          onClick={() => setPresetReloadKey((k) => k + 1)}
+          className="mt-3 rounded-lg border border-red-300 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+        >
+          Reintentar
+        </button>
+      </div>
+    );
   }
 
   // 3 columnas: navegacion | configuracion de la categoria seleccionada +

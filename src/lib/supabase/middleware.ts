@@ -51,14 +51,18 @@ export async function updateSession(request: NextRequest) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.searchParams.set("next", pathname);
-    return NextResponse.redirect(loginUrl);
+    const redirectResponse = NextResponse.redirect(loginUrl);
+    supabaseResponse.cookies.getAll().forEach((cookie) => redirectResponse.cookies.set(cookie));
+    return redirectResponse;
   }
 
   if (user && (pathname === "/login" || pathname === "/registro")) {
     const inicioUrl = request.nextUrl.clone();
     inicioUrl.pathname = "/inicio";
     inicioUrl.search = "";
-    return NextResponse.redirect(inicioUrl);
+    const redirectResponse = NextResponse.redirect(inicioUrl);
+    supabaseResponse.cookies.getAll().forEach((cookie) => redirectResponse.cookies.set(cookie));
+    return redirectResponse;
   }
 
   return supabaseResponse;

@@ -1,6 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/types/database.types";
 import { isStoredAthletePhotoPath } from "@/lib/validation/athletePhoto";
+import { getAuthenticatedUser, getAuthenticatedUserResult } from "@/lib/auth/getAuthenticatedUser";
+import { STALE_SESSION_ERROR_CODE, type StaleSessionResult } from "@/lib/retryOnStaleSession";
 
 export type Athlete = Database["core"]["Tables"]["athletes"]["Row"];
 
@@ -55,19 +57,14 @@ export async function resolveAthletePhotoUrls(values: (string | null)[]): Promis
 export { getMyActiveAthleteIds } from "./athleteOwnership";
 import { getMyActiveAthleteIds } from "./athleteOwnership";
 
-/**
- * Atletas del profesional autenticado. Filtrados explicitamente por
- * relacion activa (ver getMyActiveAthleteIds) - no basta con RLS
- * porque las policies "admin todo athletes" son globales.
- */
-export async function getMyAthletes(): Promise<Athlete[]> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error("No hay sesión activa");
-
-  const athleteIds = await getMyActiveAthleteIds(supabase, user.id);
+/** Consulta compartida (relacion activa + filas de athletes) usada por
+ * getMyAthletes() y getMyAthletesRetryable() una vez que cada una ya
+ * resolvio su propio usuario - ver ambas mas abajo. */
+async function fetchMyAthletesForUser(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  userId: string
+): Promise<Athlete[]> {
+  const athleteIds = await getMyActiveAthleteIds(supabase, userId);
   if (athleteIds.length === 0) return [];
 
   const { data, error } = await supabase
@@ -80,6 +77,41 @@ export async function getMyAthletes(): Promise<Athlete[]> {
 }
 
 /**
+ * Atletas del profesional autenticado. Filtrados explicitamente por
+ * relacion activa (ver getMyActiveAthleteIds) - no basta con RLS
+ * porque las policies "admin todo athletes" son globales.
+ */
+export async function getMyAthletes(): Promise<Athlete[]> {
+  const supabase = await createClient();
+  const user = await getAuthenticatedUser();
+  if (!user) throw new Error("No hay sesión activa");
+
+  return fetchMyAthletesForUser(supabase, user.id);
+}
+
+/**
+ * Igual que getMyAthletes(), pero usa getAuthenticatedUserResult() (ver
+ * @/lib/auth/getAuthenticatedUser) para distinguir "sin sesion" de un
+ * fallo transitorio de renovacion de sesion
+ * (refresh_token_already_used): en ese caso concreto devuelve el
+ * contrato StaleSessionResult en vez de lanzar, para que
+ * retryOnStaleSession() (en el cliente) pueda repetir la consulta una
+ * sola vez con una peticion nueva. Para cualquier otro caso el
+ * comportamiento es IDENTICO a getMyAthletes(), incluyendo que sigue
+ * lanzando si realmente no hay sesion.
+ */
+export async function getMyAthletesRetryable(): Promise<Athlete[] | StaleSessionResult> {
+  const supabase = await createClient();
+  const { user, error } = await getAuthenticatedUserResult();
+  if (error?.code === STALE_SESSION_ERROR_CODE) {
+    return { staleSession: true, code: STALE_SESSION_ERROR_CODE };
+  }
+  if (!user) throw new Error("No hay sesión activa");
+
+  return fetchMyAthletesForUser(supabase, user.id);
+}
+
+/**
  * Un atleta concreto, SOLO si tiene relacion activa con el profesional
  * autenticado (ver getMyActiveAthleteIds) - no basta con que RLS deje
  * pasar la consulta porque el usuario tiene rol admin. Si el id no
@@ -89,9 +121,7 @@ export async function getMyAthletes(): Promise<Athlete[]> {
  */
 export async function getAthleteById(id: string): Promise<Athlete | null> {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
   if (!user) throw new Error("No hay sesión activa");
 
   const athleteIds = await getMyActiveAthleteIds(supabase, user.id);
@@ -187,9 +217,7 @@ export interface AthleteRosterRow {
  */
 export async function getMyAthleteRoster(): Promise<AthleteRosterRow[]> {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
   if (!user) throw new Error("No hay sesión activa");
 
   const athleteIds = await getMyActiveAthleteIds(supabase, user.id);
@@ -232,9 +260,7 @@ export async function getMyAthleteRoster(): Promise<AthleteRosterRow[]> {
 
 export async function getInternalCode(athleteId: string): Promise<string | null> {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
   if (!user) return null;
 
   const { data } = await supabase

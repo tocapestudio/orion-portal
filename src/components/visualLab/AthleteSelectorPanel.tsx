@@ -44,8 +44,9 @@
  * que volver a pedir la lista de deportistas por su cuenta.
  */
 
-import { useCallback, useEffect, useState } from 'react'
-import { getMyAthletesForSelection, type AthleteSelectionOption } from '@/app/(portal)/visual-lab/play/selectedAthlete.actions'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { getMyAthletesForSelectionRetryable, type AthleteSelectionOption } from '@/app/(portal)/visual-lab/play/selectedAthlete.actions'
+import { retryOnStaleSession, isStaleSessionResult } from '@/lib/retryOnStaleSession'
 import AthletePicker from '@/components/agenda/AthletePicker'
 
 type AthleteSelectorPanelProps = {
@@ -73,13 +74,39 @@ export default function AthleteSelectorPanel({
   const [open, setOpen] = useState(false)
   const [athletes, setAthletes] = useState<AthleteSelectionOption[] | null>(null)
   const [loading, setLoading] = useState(false)
+  const [loadError, setLoadError] = useState(false)
+  const unmountedRef = useRef(false)
+  useEffect(() => {
+    return () => {
+      unmountedRef.current = true
+    }
+  }, [])
 
   const loadAthletes = useCallback(() => {
     if (athletes !== null || loading) return // ya cargados o en curso - no repetir la consulta
     setLoading(true)
-    getMyAthletesForSelection()
-      .then(setAthletes)
-      .finally(() => setLoading(false))
+    setLoadError(false)
+    retryOnStaleSession(getMyAthletesForSelectionRetryable)
+      .then((result) => {
+        if (unmountedRef.current) return // componente desmontado mientras la peticion estaba en curso - no actualizar estado
+        if (isStaleSessionResult(result)) {
+          // Fallo transitorio de renovacion de sesion, ya reintentado una
+          // vez sin exito (ver retryOnStaleSession): se trata como un
+          // fallo real (misma rama que el catch), nunca como "sin
+          // usuarios disponibles".
+          setLoadError(true)
+          return
+        }
+        setAthletes(result)
+      })
+      .catch(() => {
+        if (unmountedRef.current) return
+        setLoadError(true)
+      })
+      .finally(() => {
+        if (unmountedRef.current) return
+        setLoading(false)
+      })
   }, [athletes, loading])
 
   useEffect(() => {
@@ -113,10 +140,22 @@ export default function AthleteSelectorPanel({
   const resultsContent = (
     <>
       {loading && <p className="text-xs text-orion-navy-400">Cargando usuarios…</p>}
-      {!loading && visibleAthletes && visibleAthletes.length === 0 && (
+      {!loading && loadError && (
+        <div className="text-xs text-red-700">
+          <p>No se pudo cargar la lista de usuarios.</p>
+          <button
+            type="button"
+            onClick={loadAthletes}
+            className="mt-1 rounded-lg border border-red-300 bg-white px-2 py-1 font-semibold text-red-700 hover:bg-red-50"
+          >
+            Reintentar
+          </button>
+        </div>
+      )}
+      {!loading && !loadError && visibleAthletes && visibleAthletes.length === 0 && (
         <p className="text-xs text-orion-navy-400">No tienes usuarios disponibles todavía.</p>
       )}
-      {!loading && visibleAthletes && visibleAthletes.length > 0 && (
+      {!loading && !loadError && visibleAthletes && visibleAthletes.length > 0 && (
         <AthletePicker
           name="visual_lab_selected_athlete"
           athletes={visibleAthletes}

@@ -2,6 +2,8 @@
 
 import { createClient } from "@/lib/supabase/server";
 import type { Json } from "@/types/database.types";
+import { getAuthenticatedUserResult } from "@/lib/auth/getAuthenticatedUser";
+import { STALE_SESSION_ERROR_CODE, type StaleSessionResult } from "@/lib/retryOnStaleSession";
 
 /**
  * Server Action de ORION Tools: una unica funcion fina que llama al RPC
@@ -163,15 +165,30 @@ export interface GetStimulusPresetResult {
   error: string | null;
 }
 
-export async function getStimulusGeneratorDefaultConfig(): Promise<GetStimulusPresetResult> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+/**
+ * Usa getAuthenticatedUserResult() (ver @/lib/auth/getAuthenticatedUser)
+ * en vez de supabase.auth.getUser() directo para poder distinguir un
+ * fallo transitorio de renovacion de sesion
+ * (refresh_token_already_used) de "sin sesion de verdad" - en ese caso
+ * concreto devuelve el contrato StaleSessionResult en vez de
+ * GetStimulusPresetResult, para que retryOnStaleSession() (en el
+ * cliente) pueda repetir la consulta una sola vez. Unico punto de uso
+ * (StimulusGeneratorClient.tsx) - no hace falta una funcion hermana
+ * (a diferencia de getSelectedAthleteIfAccessible/
+ * getMyAthletes, que si tienen otros consumidores que no deben verse
+ * afectados).
+ */
+export async function getStimulusGeneratorDefaultConfig(): Promise<GetStimulusPresetResult | StaleSessionResult> {
+  const { user, error: authError } = await getAuthenticatedUserResult();
+  if (authError?.code === STALE_SESSION_ERROR_CODE) {
+    return { staleSession: true, code: STALE_SESSION_ERROR_CODE };
+  }
   // Sin sesion valida: simplemente no hay configuracion predeterminada
   // que ofrecer - no es un error, el llamador cae a su propio valor por
   // defecto (ver loadStoredConfig/DEFAULT_STIMULUS_CONFIG).
   if (!user) return { config: null, error: null };
+
+  const supabase = await createClient();
 
   const { data, error } = await supabase
     .from("tool_presets")

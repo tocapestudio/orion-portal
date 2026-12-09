@@ -33,11 +33,12 @@ import { useCallback, useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useSelectedAthlete } from '@/lib/useSelectedAthlete'
 import {
-  getSelectedAthleteIfAccessible,
+  getSelectedAthleteIfAccessibleRetryable,
   getMyAthletesForSelection,
   type SelectedAthleteResult,
   type AthleteSelectionOption,
 } from '@/app/(portal)/visual-lab/play/selectedAthlete.actions'
+import { retryOnStaleSession, isStaleSessionResult } from '@/lib/retryOnStaleSession'
 import AthletePicker from '@/components/agenda/AthletePicker'
 
 /** /visual-lab/play/<exerciseId>/demo - unica ruta demo real del
@@ -73,12 +74,19 @@ export default function SelectedAthleteIndicator() {
     // guardado.
     if (demo || !athleteId) return
     let cancelled = false
-    getSelectedAthleteIfAccessible(athleteId).then((result) => {
+    retryOnStaleSession(getSelectedAthleteIfAccessibleRetryable, athleteId).then((outcome) => {
       if (cancelled) return
-      setVerification({ athleteId, result })
+      if (isStaleSessionResult(outcome)) {
+        // Fallo transitorio de renovacion de sesion, ya reintentado una
+        // vez sin exito (ver retryOnStaleSession): nunca se trata como
+        // "no accesible" - no se limpia la seleccion ni se confirma como
+        // valida, se queda en "comprobando" hasta la siguiente verificacion.
+        return
+      }
+      setVerification({ athleteId, result: outcome })
       // Acceso revocado / id invalido / atleta inexistente - los 3 casos
       // llegan aqui igual: se limpia la seleccion de forma segura.
-      if (!result) clearAthlete()
+      if (!outcome) clearAthlete()
     })
     return () => {
       cancelled = true

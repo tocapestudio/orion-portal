@@ -27,9 +27,10 @@
 import { useEffect, useState } from 'react'
 import { useSelectedAthlete } from './useSelectedAthlete'
 import {
-  getSelectedAthleteIfAccessible,
+  getSelectedAthleteIfAccessibleRetryable,
   type SelectedAthleteResult,
 } from '@/app/(portal)/visual-lab/play/selectedAthlete.actions'
+import { retryOnStaleSession, isStaleSessionResult } from './retryOnStaleSession'
 import {
   deriveSelectedAthleteVerificationState,
   type AthleteVerification,
@@ -77,11 +78,18 @@ export function useVerifiedSelectedAthlete(): UseVerifiedSelectedAthleteResult {
     // viejo mientras el nuevo intento ya esta en curso.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setFailedAthleteId((prev) => (prev === athleteId ? null : prev))
-    getSelectedAthleteIfAccessible(athleteId)
-      .then((result) => {
+    retryOnStaleSession(getSelectedAthleteIfAccessibleRetryable, athleteId)
+      .then((outcome) => {
         if (cancelled) return
-        setVerification({ athleteId, result })
-        if (!result) clearAthlete()
+        if (isStaleSessionResult(outcome)) {
+          // Fallo transitorio de renovacion de sesion, ya reintentado una
+          // vez sin exito (ver retryOnStaleSession): se trata igual que el
+          // fallo real del catch de abajo - nunca como "no accesible".
+          setFailedAthleteId(athleteId)
+          return
+        }
+        setVerification({ athleteId, result: outcome })
+        if (!outcome) clearAthlete()
       })
       .catch(() => {
         // Fallo real (no "no accesible"): nunca se limpia la seleccion
