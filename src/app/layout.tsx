@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 // Geist/Geist Mono se mantienen cargadas SIN CAMBIOS - 4 componentes de
@@ -25,10 +26,16 @@ const plexSans = IBM_Plex_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
-const spaceGrotesk = Space_Grotesk({
+// Autohospedada (ver public/fonts/OFL-space-grotesk.txt) en vez de
+// next/font/google: el archivo es la fuente variable real de Space
+// Grotesk (eje wght 300-700, confirmado con fonttools - tabla fvar),
+// la misma que next/font/google autohospedaba para los pesos 500/600/700
+// declarados antes - sin cambio de tipografia ni de variable CSS.
+const spaceGrotesk = localFont({
+  src: "../../public/fonts/space-grotesk-variable.woff2",
   variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "500 600 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
