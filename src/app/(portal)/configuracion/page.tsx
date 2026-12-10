@@ -2,6 +2,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import RoleBadge from "@/components/ui/RoleBadge";
 import { signOut } from "./actions";
 import SecondaryScreenShell from "@/components/layout/SecondaryScreenShell";
+import ProfilePhotoEditor from "./ProfilePhotoEditor";
 
 export default async function ConfiguracionPage() {
   const user = await getCurrentUser();
@@ -13,8 +14,13 @@ export default async function ConfiguracionPage() {
           <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-orion-navy-500">
             Perfil profesional
           </p>
-          <p className="text-sm text-orion-navy-900">{user?.fullName ?? user?.email}</p>
-          <p className="text-xs text-orion-navy-500">{user?.email}</p>
+          <div className="flex items-center gap-3">
+            <ProfilePhotoEditor src={user?.avatarUrl ?? null} />
+            <div>
+              <p className="text-sm text-orion-navy-900">{user?.fullName ?? user?.email}</p>
+              <p className="text-xs text-orion-navy-500">{user?.email}</p>
+            </div>
+          </div>
           <div className="mt-2 flex gap-1.5">
             {(user?.roles ?? []).map((r) => (
               <RoleBadge key={r} role={r} />

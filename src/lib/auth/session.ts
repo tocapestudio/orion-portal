@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { PROFESSIONAL_PHOTO_BUCKET, isStoredProfessionalPhotoPath } from "@/lib/validation/professionalPhoto";
 
 export type PortalRole = "admin" | "professional" | "athlete" | "coach" | "researcher";
 
@@ -8,6 +9,31 @@ export interface CurrentUser {
   fullName: string | null;
   avatarUrl: string | null;
   roles: PortalRole[];
+}
+
+const AVATAR_SIGNED_URL_TTL_SECONDS = 60 * 60;
+
+/**
+ * core.profiles.avatar_url admite el mismo doble formato que
+ * athletes.profile_image (ver validation/professionalPhoto.ts): una
+ * ruta del bucket privado professional-photos (necesita URL firmada
+ * para poder mostrarse) o una URL absoluta antigua ya servible tal
+ * cual. Un fallo al firmar (p.ej. el bucket professional-photos
+ * todavia no existe - ver informe de Fase 1, su creacion queda fuera
+ * de este cambio) se trata igual que "sin foto" (null) en vez de
+ * romper getCurrentUser() para toda la pantalla.
+ */
+async function resolveAvatarUrl(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  avatarUrl: string | null
+): Promise<string | null> {
+  if (!avatarUrl) return null;
+  if (!isStoredProfessionalPhotoPath(avatarUrl)) return avatarUrl;
+
+  const { data } = await supabase.storage
+    .from(PROFESSIONAL_PHOTO_BUCKET)
+    .createSignedUrl(avatarUrl, AVATAR_SIGNED_URL_TTL_SECONDS);
+  return data?.signedUrl ?? null;
 }
 
 /**
@@ -38,7 +64,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     id: user.id,
     email: profile?.email ?? user.email ?? null,
     fullName: profile?.full_name ?? null,
-    avatarUrl: profile?.avatar_url ?? null,
+    avatarUrl: await resolveAvatarUrl(supabase, profile?.avatar_url ?? null),
     roles: (roleRows ?? []).map((r) => r.role_id as PortalRole),
   };
 }
